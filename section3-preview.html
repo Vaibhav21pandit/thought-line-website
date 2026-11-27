@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 3 Preview — Split</title>
+<style>
+  :root{
+    --ink:#17293a; --ink-soft:#536370; --ink-faint:#7c8a94;
+    --paper:#f7f6f1; --surface:#fff; --line:#e5e6e1;
+    --teal:#148b7b; --teal-deep:#0d6d62; --teal-soft:#e2f2ee; --teal-soft-2:#eef6f3;
+    --coral:#ed7b56; --gold:#c48b2e;
+    --radius-lg:22px; --shadow:0 24px 60px rgba(27,43,52,.09);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Avenir Next",Avenir,"Segoe UI",Inter,-apple-system,sans-serif;line-height:1.68}
+  .wrap{max-width:1180px;margin:0 auto;padding:64px 40px}
+  .eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:800;color:var(--teal-deep);margin:0 0 10px}
+  h2{margin:0 0 12px;font-size:clamp(26px,3.4vw,38px);line-height:1.15;letter-spacing:-.02em}
+  .lead{margin:0 0 26px;color:var(--ink-soft);font-size:16.5px;max-width:56ch}
+  .split{display:grid;grid-template-columns:1.05fr .95fr;gap:0;align-items:center}
+  .copy{padding-right:48px}
+  .checklist{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+  .checklist li{display:flex;gap:12px;align-items:flex-start;background:var(--surface);
+    border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .check{flex:0 0 28px;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;
+    background:var(--teal-soft);color:var(--teal-deep);font-weight:900}
+  .checklist strong{display:block;font-size:14.5px}
+  .checklist span{font-size:13.5px;color:var(--ink-soft)}
+  /* right visual with faux-overlap */
+  .visual{position:relative;margin-left:-32px;background:var(--surface);
+    border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow);
+    padding:26px;overflow:hidden}
+  .visual::before{content:"";position:absolute;inset:0 0 auto 0;height:8px;
+    background:linear-gradient(90deg,var(--teal),var(--coral),var(--gold));opacity:.85}
+  .mini{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin:6px 0 14px}
+  .flow{display:grid;gap:10px}
+  .node{display:flex;align-items:center;gap:12px;border:1px solid var(--line);
+    border-radius:12px;padding:12px 14px;background:#fbfbf9}
+  .node b{font-size:14px}.node small{display:block;color:var(--ink-soft);font-size:12px}
+  .arrow{text-align:center;color:var(--teal-deep);font-weight:900;line-height:1}
+  .cap{margin:14px 0 0;font-size:11.5px;color:var(--ink-faint)}
+  @media(max-width:900px){
+    .wrap{padding:40px 20px}
+    .split{grid-template-columns:1fr}
+    .copy{padding-right:0;margin-bottom:20px}
+    .visual{margin-left:0}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">How it works</p>
+  <div class="split">
+    <div class="copy">
+      <h2>Every answer is a reasoning path. Every step checks one concept.</h2>
+      <p class="lead">A question is broken into an ordered sequence of small choices. Each step tests exactly one concept. Evidence attaches to concepts — never to whole items.</p>
+      <ul class="checklist">
+        <li><span class="check">✓</span><div><strong>Step-by-step checks</strong><span>One step, one concept. Mastery needs multiple variants, not one lucky item.</span></div></li>
+        <li><span class="check">✓</span><div><strong>Wrong answers that explain</strong><span>Every wrong option is a common, named error — not a random wrong number.</span></div></li>
+        <li><span class="check">✓</span><div><strong>Evidence you can audit</strong><span>Selections only, no free-text grading. Derived per concept, rebuildable.</span></div></li>
+      </ul>
+    </div>
+    <div class="visual" aria-label="Conceptual model">
+      <p class="mini">Conceptual model — illustrative only</p>
+      <div class="flow">
+        <div class="node"><b>❶ Question</b><small>Test-shaped, familiar phrasing</small></div>
+        <div class="arrow">↓</div>
+        <div class="node"><b>❷ Steps</b><small>Ordered small choices</small></div>
+        <div class="arrow">↓</div>
+        <div class="node"><b>❸ Concepts</b><small>One per step, TEKS-mapped</small></div>
+        <div class="arrow">↓</div>
+        <div class="node"><b>❹ Evidence</b><small>Per student, per concept, error-tagged</small></div>
+      </div>
+      <p class="cap">No student data · No product preview here.</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>

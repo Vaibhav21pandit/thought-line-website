@@ -1,0 +1,21 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+npm-debug.log*
+
+# Keep assets but ignore large raw exports if added later
+# (vectorink source kept)
+/tmp/
+
+# Local tooling state
+.wrangler/

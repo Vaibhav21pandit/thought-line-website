@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 4 Preview — Clusters</title>
+<style>
+  :root{
+    --ink:#17293a; --ink-soft:#536370; --ink-faint:#7c8a94;
+    --paper:#f7f6f1; --surface:#fff; --line:#e5e6e1;
+    --teal:#148b7b; --teal-deep:#0d6d62; --teal-soft:#e2f2ee;
+    --coral:#ed7b56; --coral-soft:#fff0e9; --gold:#c48b2e; --gold-soft:#fbf1d9;
+    --red:#b9534e; --red-soft:#f8e9e7;
+    --radius-lg:22px; --shadow:0 24px 60px rgba(27,43,52,.09);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Avenir Next",Avenir,"Segoe UI",Inter,-apple-system,sans-serif;line-height:1.68}
+  .wrap{max-width:1180px;margin:0 auto;padding:64px 40px}
+  .eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:800;color:var(--teal-deep);margin:0 0 10px}
+  h2{margin:0 0 12px;font-size:clamp(26px,3.4vw,38px);line-height:1.15;letter-spacing:-.02em}
+  .lead{margin:0 0 26px;color:var(--ink-soft);font-size:16.5px;max-width:56ch}
+  .split{display:grid;grid-template-columns:.95fr 1.05fr;gap:0;align-items:center}
+  .visual{position:relative;margin-right:-32px;background:var(--surface);
+    border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow);
+    padding:26px;overflow:hidden}
+  .visual::before{content:"";position:absolute;inset:0 0 auto 0;height:8px;
+    background:linear-gradient(90deg,var(--teal),var(--coral),var(--gold));opacity:.85}
+  .mini{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin:6px 0 4px}
+  .sub{margin:0 0 14px;color:var(--ink-soft);font-size:13px}
+  .cluster{display:flex;justify-content:space-between;align-items:center;gap:12px;
+    padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fbfbf9;margin-top:10px}
+  .cluster b{font-size:13.5px;display:block}
+  .cluster small{display:block;color:var(--ink-soft);font-size:12px}
+  .pill{font-size:11px;font-weight:800;padding:5px 10px;border-radius:999px;white-space:nowrap}
+  .p-red{background:var(--red-soft);color:var(--red)}
+  .p-coral{background:var(--coral-soft);color:#b25a3c}
+  .p-gold{background:var(--gold-soft);color:#8a621f}
+  .dots{display:flex;gap:5px;margin-top:8px}
+  .dots i{width:22px;height:10px;border-radius:99px;background:#dfe7e2;display:block}
+  .dots i.on-teal{background:var(--teal)} .dots i.on-coral{background:var(--coral)} .dots i.on-gold{background:#e3b75d}
+  .cap{margin:14px 0 0;font-size:11.5px;color:var(--ink-faint)}
+  .copy{padding-left:48px}
+  .checklist{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+  .checklist li{display:flex;gap:12px;align-items:flex-start;background:var(--surface);
+    border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .check{flex:0 0 28px;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;
+    background:var(--teal-soft);color:var(--teal-deep);font-weight:900}
+  .checklist strong{display:block;font-size:14.5px}
+  .checklist span{font-size:13.5px;color:var(--ink-soft)}
+  @media(max-width:900px){
+    .wrap{padding:40px 20px}.split{grid-template-columns:1fr}
+    .visual{margin-right:0;margin-bottom:20px}.copy{padding-left:0}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">For campuses ready for sharper momentum</p>
+  <div class="split">
+    <div class="visual" aria-label="Teacher dashboard mock">
+      <p class="mini">Teacher view · Illustrative mock</p>
+      <p class="sub">Grade 6 · One topic · 42 students — grouped by shared mix-up, not by score.</p>
+      <div class="cluster">
+        <div><b>Ordering negatives</b><small>Top mix-up: sorts backwards</small><span class="dots"><i class="on-teal"></i><i class="on-teal"></i><i class="on-teal"></i><i></i><i></i></span></div>
+        <span class="pill p-red">8 students</span>
+      </div>
+      <div class="cluster">
+        <div><b>Inverse operations</b><small>Top mix-up: one-sided step</small><span class="dots"><i class="on-coral"></i><i class="on-coral"></i><i></i><i></i><i></i></span></div>
+        <span class="pill p-coral">6 students</span>
+      </div>
+      <div class="cluster">
+        <div><b>Distance from zero</b><small>Top mix-up: picks biggest signed value</small><span class="dots"><i class="on-gold"></i><i class="on-gold"></i><i></i><i></i><i></i></span></div>
+        <span class="pill p-gold">5 students</span>
+      </div>
+      <p class="cap">Illustrative mock — shows the grain (concept + shared error + group), not real students. No names, no scores.</p>
+    </div>
+    <div class="copy">
+      <h2>Every student has a few concepts that unlock the next gain.</h2>
+      <p class="lead">Most classes aren't behind everywhere — a couple of key concepts + one common mix-up explain most misses. When you can see those clearly, reteach gets smaller, faster, and easier to staff.</p>
+      <ul class="checklist">
+        <li><span class="check">✓</span><div><strong>Highest-leverage concepts first</strong><span>The 2–3 ideas driving most misses — not the topic average.</span></div></li>
+        <li><span class="check">✓</span><div><strong>One shared mix-up per group</strong><span>Students who stumble the same way form one ready group.</span></div></li>
+        <li><span class="check">✓</span><div><strong>Ready for this week</strong><span>A roster, not a report — plannable by Tuesday.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</div>
+</body>
+</html>

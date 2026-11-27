@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 5 Preview — Results in 4 weeks</title>
+<style>
+  :root{
+    --ink:#17293a; --ink-soft:#536370; --ink-faint:#7c8a94;
+    --paper:#f7f6f1; --surface:#fff; --line:#e5e6e1;
+    --teal:#148b7b; --teal-deep:#0d6d62; --teal-soft:#e2f2ee;
+    --radius-lg:22px; --shadow:0 24px 60px rgba(27,43,52,.09);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Avenir Next",Avenir,"Segoe UI",Inter,-apple-system,sans-serif;line-height:1.68}
+  .wrap{max-width:1180px;margin:0 auto;padding:64px 40px}
+  .eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:800;color:var(--teal-deep);margin:0 0 10px}
+  h2{margin:0 0 12px;font-size:clamp(26px,3.4vw,38px);line-height:1.15;letter-spacing:-.02em}
+  .lead{margin:0 0 22px;color:var(--ink-soft);font-size:16px}
+  .split{display:grid;grid-template-columns:.95fr 1.05fr;gap:0;align-items:center}
+  .photo{position:relative;margin-right:-32px;border-radius:var(--radius-lg);overflow:hidden;
+    box-shadow:var(--shadow);border:1px solid var(--line);min-height:420px;background:#ddd}
+  .photo img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:4/4.4}
+  .photo::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(90deg,transparent 60%,var(--paper) 100%);}
+  .copy{padding-left:48px}
+  .ticks{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:12px}
+  .ticks li{display:flex;gap:12px;align-items:flex-start;background:var(--surface);
+    border:1px solid var(--line);border-radius:14px;padding:13px 15px;font-size:13.5px;color:var(--ink-soft)}
+  .ticks b{color:var(--ink)}
+  .check{flex:0 0 28px;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;
+    background:var(--teal-soft);color:var(--teal-deep);font-weight:900}
+  .note{font-size:11.5px;color:var(--ink-faint);margin:12px 0 0}
+  @media(max-width:900px){.wrap{padding:40px 20px}.split{grid-template-columns:1fr}
+    .photo{margin-right:0;margin-bottom:20px}.photo::after{background:linear-gradient(0deg,var(--paper) 0%,transparent 30%)}
+    .copy{padding-left:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">Get results in 4 weeks</p>
+  <div class="split">
+    <div class="photo"><img src="assets/wmremove-transformed.webp" alt="Students working on computers in a classroom"></div>
+    <div class="copy">
+      <h2>We help turn around a grade in weeks — not semesters.</h2>
+      <p class="lead">PrepTrail finds the few concepts holding a grade back and shows who shares the same mix-up — so your team reteaches small groups instead of re-covering everything. That focus is what moves a grade fast.</p>
+      <ul class="ticks">
+        <li><span class="check">✓</span><div><b>Pinpoint the blockers</b> — the 2–3 concepts behind most misses, with the top shared error attached.</div></li>
+        <li><span class="check">✓</span><div><b>Group by error, not score</b> — students ready for the same 20-minute reteach, plannable this week.</div></li>
+        <li><span class="check">✓</span><div><b>Watch it move</b> — re-check on fresh variants; groups dissolve as concepts turn Solid.</div></li>
+      </ul>
+      <p class="note">How we help — no pilot to-do list here. Proof language to be finalized from your classroom evidence.</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>

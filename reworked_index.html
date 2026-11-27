@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/png" href="assets/vectorink-background-removed.png">
+<style>
+:root{--ink:#17293a;--ink-soft:#536370;--ink-faint:#7c8a94;--paper:#f7f6f1;--surface:#fff;
+--line:#e5e6e1;--teal:#148b7b;--teal-deep:#0d6d62;--teal-soft:#e2f2ee;--coral:#ed7b56;
+--coral-soft:#fff0e9;--gold:#c48b2e;--gold-soft:#fbf1d9;--red:#b9534e;--red-soft:#f8e9e7;
+--radius-lg:22px;--shadow:0 24px 60px rgba(27,43,52,.09);--nav-h:64px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--paper)}
+body{margin:0;color:var(--ink);background:var(--paper);
+font-family:"Avenir Next",Avenir,"Segoe UI",Inter,-apple-system,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased;text-size-adjust:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:56px 20px}
+.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:10.5px;font-weight:800;color:var(--teal-deep);margin:0 0 8px}
+h1{font-size:clamp(28px,5.2vw,48px);line-height:1.1;letter-spacing:-.02em;margin:0 0 12px}
+h2{font-size:clamp(24px,4.2vw,36px);line-height:1.18;letter-spacing:-.015em;margin:0 0 10px}
+.lead{color:var(--ink-soft);font-size:clamp(15px,2.2vw,17px);max-width:65ch;margin:0 0 20px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;height:var(--nav-h);background:rgba(247,246,241,.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(23,41,58,.06)}
+.nav-inner{max-width:1180px;margin:0 auto;padding:0 16px;height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;flex:0 0 auto}
+.brand img{width:40px;height:36px}
+.brand-name{font-weight:800;letter-spacing:-.02em;font-size:15px}.brand-name span{color:var(--teal-deep)}
+.brand-tag{display:block;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);font-weight:700}
+.nav-links{display:flex;gap:10px;list-style:none;margin:0;padding:0;font-size:13px;font-weight:600}
+.nav-links a{text-decoration:none;color:var(--ink-soft);padding:6px 8px;border-radius:8px;transition:color .15s,background .15s}
+.nav-links a:hover{color:var(--ink);background:var(--teal-soft)}
+.nav-cta{background:var(--ink);color:#fff;text-decoration:none;font-size:13px;font-weight:700;padding:10px 16px;border-radius:999px;flex:0 0 auto;transition:background .15s}
+.nav-cta:hover{background:var(--ink-soft)}
+.mobile-toggle{display:none;background:none;border:none;padding:8px;cursor:pointer;color:var(--ink)}
+.mobile-toggle svg{width:24px;height:24px}
+
+/* mobile menu */
+.mobile-menu{display:none;position:absolute;top:var(--nav-h);left:0;right:0;background:var(--surface);border-bottom:1px solid var(--line);padding:12px 16px;flex-direction:column;gap:8px;box-shadow:var(--shadow)}
+.mobile-menu.open{display:flex}
+.mobile-menu a{padding:14px 16px;border-radius:10px;font-weight:600;font-size:15px;color:var(--ink);text-decoration:none;background:var(--paper);border:1px solid var(--line)}
+.mobile-menu a:hover{background:var(--teal-soft);border-color:var(--teal)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin:4px 0 16px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:800;text-decoration:none;border-radius:12px;padding:14px 22px;font-size:15px;min-height:52px}
+.btn-primary{background:var(--teal);color:#fff;border:none;cursor:pointer}.btn-primary:hover{background:#117a6d}
+.btn-secondary{background:#fff;border:1px solid var(--line);color:var(--ink)}.btn-secondary:hover{border-color:var(--ink-soft)}
+.meta{display:flex;gap:8px;flex-wrap:wrap}.meta span{font-size:11px;font-weight:700;border:1px solid var(--line);background:#fff;padding:6px 11px;border-radius:999px;color:var(--ink-soft)}
+.visual{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow);padding:24px;overflow:hidden}
+.visual::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:linear-gradient(90deg,var(--teal),var(--coral),var(--gold));opacity:.85}
+.mini{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);margin:4px 0 12px}
+.flow{display:grid;gap:8px}.node{border:1px solid var(--line);border-radius:10px;padding:11px 13px;background:#fbfbf9}
+.node b{font-size:13.5px}.node small{display:block;color:var(--ink-soft);font-size:11.5px}
+.arrow{text-align:center;color:var(--teal-deep);font-weight:900;font-size:14px}
+.cap{font-size:11px;color:var(--ink-faint);margin:12px 0 0}
+
+/* cards */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h3{margin:0 0 6px;font-size:15.5px}.card p{margin:0;font-size:13px;color:var(--ink-soft)}
+
+/* split */
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center}
+.split.mirror{grid-template-columns:.9fr 1.1fr}
+.copy-l{padding-right:24px}.copy-r{padding-left:24px}
+.checklist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.checklist li{display:flex;gap:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13px;color:var(--ink-soft)}
+.checklist strong{display:block;color:var(--ink);font-size:14px}
+.check{flex:0 0 26px;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--teal-soft);color:var(--teal-deep);font-weight:900;font-size:13px}
+
+/* clusters */
+.cluster{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fbfbf9;margin-top:8px}
+.cluster b{font-size:13px;display:block}.cluster small{display:block;color:var(--ink-soft);font-size:11.5px}
+.pill{font-size:10.5px;font-weight:800;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.p-red{background:var(--red-soft);color:var(--red)}.p-coral{background:var(--coral-soft);color:#b25a3c}.p-gold{background:var(--gold-soft);color:#8a621f}
+.dots{display:flex;gap:4px;margin-top:6px}.dots i{width:20px;height:8px;border-radius:99px;background:#dfe7e2;display:block}
+.dots i.on-teal{background:var(--teal)}.dots i.on-coral{background:var(--coral)}.dots i.on-gold{background:#e3b75d}
+
+/* photo */
+.photo{position:relative;border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);background:#ddd;aspect-ratio:4/4.2}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:start}
+.field{margin-bottom:12px}.field label{display:block;font-size:11.5px;font-weight:800;margin-bottom:5px}
+.field input,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:13px 14px;font:inherit;background:#fbfbf9;font-size:16px} /* 16px prevents iOS zoom */
+.field textarea{min-height:100px;resize:vertical}
+.side{display:grid;gap:12px}.side .card{padding:16px;box-shadow:none}.side h4{margin:0 0 5px;font-size:13.5px}.side p{margin:0;font-size:12.5px;color:var(--ink-soft)}
+footer{border-top:1px solid var(--line);margin-top:16px}.foot{max-width:1180px;margin:0 auto;padding:24px 20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-faint)}
+
+/* ===== RESPONSIVE ===== */
+
+/* Tablet (768px and down) */
+@media(max-width:768px){
+  .wrap{padding:44px 16px}
+  .nav-links{display:none}
+  .mobile-toggle{display:flex}
+  .hero,.split,.split.mirror,.contact-grid{grid-template-columns:1fr}
+  .visual,.photo{margin:0;margin-top:20px}
+  .copy-l,.copy-r{padding:0;margin-top:16px}
+  .pillars{grid-template-columns:1fr}
+  .visual{margin-left:0}
+  .photo::after{content:none}
+  .nav-inner{padding:0 16px}
+  .brand img{width:38px;height:34px}
+  .brand-name{font-size:14px}
+  .btn{min-height:48px;padding:13px 20px;font-size:14.5px}
+  .card{padding:18px}
+  .checklist li{padding:11px 13px;font-size:12.5px}
+  .cluster{padding:11px 12px}
+  .field input,.field textarea{padding:14px 14px;font-size:16px}
+}
+
+/* Phone (480px and down) */
+@media(max-width:480px){
+  .wrap{padding:36px 14px}
+  h1{font-size:clamp(26px,6vw,38px)}
+  h2{font-size:clamp(22px,5vw,30px)}
+  .lead{font-size:14.5px}
+  .nav-inner{padding:0 12px}
+  .brand img{width:36px;height:32px}
+  .brand-tag{font-size:8px}
+  .nav-cta{padding:9px 14px;font-size:12px}
+  .btn{width:100%;justify-content:center;padding:15px 20px;font-size:15px}
+  .hero-actions{flex-direction:column}
+  .meta span{font-size:10.5px;padding:5px 9px}
+  .visual{padding:18px}
+  .node{padding:10px 12px}
+  .pillars{gap:12px}
+  .card{padding:16px}
+  .checklist{padding:0}
+  .cluster{flex-direction:column;align-items:flex-start;gap:8px}
+  .pill{width:100%;text-align:center}
+  .contact-grid{gap:16px}
+  .side .card{padding:14px}
+  .foot{flex-direction:column;text-align:center;gap:8px}
+}
+
+/* Large desktop */
+@media(min-width:1200px){
+  .wrap{padding:72px 40px}
+  .hero{gap:48px}
+  .split,.split.mirror{gap:48px}
+  .copy-l{padding-right:48px}.copy-r{padding-left:48px}
+  .visual{margin-left:-40px}
+  .split.mirror .visual{margin-left:0;margin-right:-40px}
+  .photo{margin-right:-40px}
+}
+</style>
+</head>
+<body>
+<header class="nav"><div class="nav-inner">
+<a class="brand" href="#top"><img src="assets/vectorink-background-removed.png" alt="PrepTrail logo"><span><span class="brand-name">Prep<span>Trail</span></span><span class="brand-tag">See the thinking</span></span></a>
+<ul class="nav-links"><li><a href="#tool1">See what answers miss</a></li><li><a href="#how">How it works</a></li><li><a href="#momentum">For schools</a></li><li><a href="#results">Results</a></li></ul>
+<a class="nav-cta" href="#contact">Request overview</a>
+<button class="mobile-toggle" id="mobile-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div>
+<div class="mobile-menu" id="mobile-menu" aria-label="Mobile">
+<a href="#tool1">See what answers miss</a>
+<a href="#how">How it works</a>
+<a href="#momentum">For schools</a>
+<a href="#results">Results</a>
+<a href="#contact">Request overview</a>
+</div></header>
+<main id="top">
+<!-- 1 HERO -->
+<div class="wrap">
+<div class="hero"><div>
+<h1>Every student has reasoning worth seeing.</h1>
+<p class="lead">PrepTrail reveals the thinking behind each answer — so you can celebrate what's solid and target what's next, one concept at a time.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="#momentum">See how it helps grades</a><a class="btn btn-secondary" href="#how">How it works</a></div>
+<div class="meta"><span>Concept-level</span><span>Error-tagged</span><span>For schools + families</span></div>
+</div>
+<div class="visual"><p class="mini">Conceptual model — illustrative only</p>
+<div class="flow"><div class="node"><b>❶ Question</b><small>Test-shaped, familiar phrasing</small></div><div class="arrow">↓</div>
+<div class="node"><b>❷ Steps</b><small>Ordered small choices</small></div><div class="arrow">↓</div>
+<div class="node"><b>❸ Concepts</b><small>One per step</small></div><div class="arrow">↓</div>
+<div class="node"><b>❹ Evidence</b><small>Per student, per concept, error-tagged</small></div></div>
+<p class="cap">No student data · No product preview here.</p></div></div></div>
+<!-- 2 TOOL 1 -->
+<section class="wrap" id="tool1"><p class="eyebrow">See what answers miss</p>
+<h2>Built around how tests actually measure — not a generic question bank.</h2>
+<p class="lead">A correct answer can hide the thinking that got there. PrepTrail checks the steps behind the answer, so readiness means demonstrated reasoning — not one lucky pick.</p>
+<div class="pillars">
+<div class="card"><h3>Standards as the spine</h3><p>Every concept is mapped to its TEKS standard, so evidence rolls up to the reporting language schools already use.</p></div>
+<div class="card"><h3>Test-shaped items</h3><p>Familiar phrasing and trap answers, then broken into steps so the same item that counts also explains <em>why</em> it was missed.</p></div>
+<div class="card"><h3>Legible readiness</h3><p>Per-topic, per-concept: Solid · Developing · Not enough evidence yet. No percentile translation needed.</p></div>
+</div></section>
+<!-- 3 TOOL 2 -->
+<section class="wrap" id="how"><p class="eyebrow">How it works</p>
+<div class="split"><div class="copy-l">
+<h2>Every answer is a reasoning path. Every step checks one concept.</h2>
+<p class="lead">A question is broken into an ordered sequence of small choices. Each step tests exactly one concept. Evidence attaches to concepts — never to whole items.</p>
+<ul class="checklist">
+<li><span class="check">✓</span><div><strong>Step-by-step checks</strong><span>One step, one concept. Mastery needs multiple variants, not one lucky item.</span></div></li>
+<li><span class="check">✓</span><div><strong>Wrong answers that explain</strong><span>Every wrong option is a common, named error — not a random wrong number.</span></div></li>
+<li><span class="check">✓</span><div><strong>Evidence you can audit</strong><span>Selections only, no free-text grading. Derived per concept, rebuildable.</span></div></li>
+</ul></div>
+<div class="visual"><p class="mini">Conceptual model — illustrative only</p>
+<div class="flow"><div class="node"><b>❶ Question</b><small>Test-shaped</small></div><div class="arrow">↓</div>
+<div class="node"><b>❷ Steps</b><small>Ordered choices</small></div><div class="arrow">↓</div>
+<div class="node"><b>❸ Concepts</b><small>One per step, TEKS-mapped</small></div><div class="arrow">↓</div>
+<div class="node"><b>❹ Evidence</b><small>Per student, per concept</small></div></div>
+<p class="cap">No student data · No product preview here.</p></div></div></section>
+<!-- 4 MOMENTUM / CLUSTERS -->
+<section class="wrap" id="momentum"><p class="eyebrow">For campuses ready for sharper momentum</p>
+<div class="split mirror">
+<div class="visual"><p class="mini">Teacher view · Illustrative mock</p>
+<p class="cap" style="margin:0 0 6px">Grade 6 · One topic · 42 students — grouped by shared mix-up, not by score.</p>
+<div class="cluster"><div><b>Ordering negatives</b><small>Top mix-up: sorts backwards</small><span class="dots"><i class="on-teal"></i><i class="on-teal"></i><i class="on-teal"></i><i></i><i></i></span></div><span class="pill p-red">8 students</span></div>
+<div class="cluster"><div><b>Inverse operations</b><small>Top mix-up: one-sided step</small><span class="dots"><i class="on-coral"></i><i class="on-coral"></i><i></i><i></i><i></i></span></div><span class="pill p-coral">6 students</span></div>
+<div class="cluster"><div><b>Distance from zero</b><small>Top mix-up: picks biggest signed value</small><span class="dots"><i class="on-gold"></i><i class="on-gold"></i><i></i><i></i><i></i></span></div><span class="pill p-gold">5 students</span></div>
+<p class="cap">Illustrative mock — shows the grain (concept + shared error + group), not real students. No names, no scores. Future: replace with app wireframe.</p></div>
+<div class="copy-r"><h2>Every student has a few concepts that unlock the next gain.</h2>
+<p class="lead">Most classes aren't behind everywhere — a couple of key concepts + one common mix-up explain most misses. When you can see those clearly, reteach gets smaller, faster, and easier to staff.</p>
+<ul class="checklist">
+<li><span class="check">✓</span><div><strong>Highest-leverage concepts first</strong><span>The 2–3 ideas driving most misses — not the topic average.</span></div></li>
+<li><span class="check">✓</span><div><strong>One shared mix-up per group</strong><span>Students who stumble the same way form one ready group.</span></div></li>
+<li><span class="check">✓</span><div><strong>Ready for this week</strong><span>A roster, not a report — plannable by Tuesday.</span></div></li>
+</ul></div></div></section>
+<!-- 5 RESULTS PHOTO -->
+<section class="wrap" id="results"><p class="eyebrow">Momentum in weeks, not semesters</p>
+<div class="split"><div class="photo"><img src="assets/wmremove-transformed.webp" alt="Students working on computers in a classroom"></div>
+<div class="copy-r"><h2>We help grades grow faster by seeing exactly where to focus.</h2>
+<p class="lead">PrepTrail surfaces the few concepts with the biggest impact and shows who shares the same mix-up — so your team reteaches small groups instead of re-covering everything. That focus is what moves a grade forward.</p>
+<ul class="checklist">
+<li><span class="check">✓</span><div><strong>Find the highest-leverage concepts</strong><span>The 2–3 ideas driving most growth opportunity, with the top shared mix-up attached.</span></div></li>
+<li><span class="check">✓</span><div><strong>Group by mix-up, not score</strong><span>Students ready for the same 20-minute reteach, plannable this week.</span></div></li>
+<li><span class="check">✓</span><div><strong>Watch progress in real time</strong><span>Re-check on fresh variants; groups dissolve as concepts turn Solid.</span></div></li>
+</ul></div></div></section>
+<!-- 6 CONTACT -->
+<section class="wrap" id="contact"><p class="eyebrow">Start here</p>
+<h2>Let's see what's possible for your grade.</h2>
+<p class="lead">One short note is enough — we'll bring the scoped view to you. No account, no student data on this site.</p>
+<div class="contact-grid"><div class="card">
+<div class="field"><label for="n">Name</label><input id="n" placeholder="Jane Rivera"></div>
+<div class="field"><label for="d">District / School (parents: school + grade)</label><input id="d" placeholder="Example ISD — Lincoln MS, Grade 6"></div>
+<div class="field"><label for="m">Anything you'd like us to look at? (optional)</label><textarea id="m" placeholder="e.g. Grade 6 fractions — interim in October"></textarea></div>
+<a class="btn btn-primary" id="mailto-btn" href="mailto:hello@preptrail.example?subject=Pilot%3A%20%5BCampus%5D%20%5BGrade%5D%20%5BTopic%5D">Email pilot request</a>
+<p class="cap">Opens your email app with subject prefilled. Placeholder inbox — update before publish. Nothing stored here.</p>
+</div>
+<div class="side"><div class="card"><h4>Direct contact</h4><p>hello@preptrail.example — placeholder, replace before publish.</p></div>
+<div class="card"><h4>What happens next</h4><p>1. Scoped overview for your grade + topic.<br>2. Walkthrough of the cluster view.<br>3. Fit check against your calendar.</p></div>
+<div class="card"><h4>No heavy lift</h4><p>Static site only. No roster, no integration needed to start.</p></div>
+</div></div></section>
+</main>
+<footer><div class="foot"><span>PrepTrail — Beyond right answers, see the thinking.</span><span>Static only · Illustrative mocks · No student data</span></div></footer>
+<script>
+const n=document.getElementById('n'),d=document.getElementById('d'),m=document.getElementById('m'),b=document.getElementById('mailto-btn'),toggle=document.getElementById('mobile-toggle'),menu=document.getElementById('mobile-menu');
+function upd(){const s=`Pilot: ${d.value||'[Campus]'} ${n.value?'— '+n.value:''}`.slice(0,120);
+const body=`Name: ${n.value}\nSchool/District: ${d.value}\nContext: ${m.value}\n\n(Sent from PrepTrail site — no student data included.)`;
+b.href=`mailto:hello@preptrail.example?subject=${encodeURIComponent(s)}&body=${encodeURIComponent(body)}`;}
+[n,d,m].forEach(e=>e.addEventListener('input',upd));upd();
+if(toggle&&menu){toggle.addEventListener('click',()=>{const open=menu.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');toggle.setAttribute('aria-expanded','false');}));}
+</script>
+</body>
+</html>

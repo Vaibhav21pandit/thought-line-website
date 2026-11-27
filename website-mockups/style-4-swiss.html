@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PrepTrail — See the thinking. Shape what's next.</title>
+<meta name="description" content="A middle school math check-in that grades the reasoning, not just the answer.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f2f0ea'/%3E%3Cpath d='M4 21h24' stroke='%23111111' stroke-width='3'/%3E%3Cpath d='M9 21V11m7 10V7m7 14v-7' stroke='%23111111' stroke-width='3'/%3E%3Ccircle cx='23' cy='14' r='4' fill='%23e23c26'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f2f0ea;
+    --paper-2: #e9e6de;
+    --ink: #111111;
+    --muted: #6f6c66;
+    --line: #cbc7bd;
+    --line-strong: #111;
+    --red: #e23c26;
+    --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    --mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--display);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--red); color: #fff; }
+  a { color: inherit; }
+  svg { display: block; }
+
+  .wrap { width: 100%; max-width: 1320px; margin: 0 auto; padding: 0 36px; }
+  .skip { position: absolute; left: -9999px; background: var(--ink); color: #fff; padding: 10px 16px; z-index: 100; }
+  .skip:focus { left: 16px; top: 16px; }
+
+  .mono { font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; }
+
+  /* ---------- Header ---------- */
+  .site-header { border-bottom: 1px solid var(--ink); position: sticky; top: 0; z-index: 50; background: rgba(242,240,234,.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .nav { display: flex; align-items: stretch; justify-content: space-between; gap: 24px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 900; font-size: 19px; letter-spacing: -0.05em; padding: 20px 0; text-transform: uppercase; }
+  .brand .mark { width: 22px; height: 22px; display: grid; place-items: center; }
+  .brand .mark svg { width: 22px; height: 22px; }
+  .nav-links { display: flex; align-items: center; gap: 0; list-style: none; margin: 0 0 0 auto; padding: 0; }
+  .nav-links li { border-left: 1px solid var(--line); height: 100%; }
+  .nav-links a { display: flex; align-items: center; height: 100%; padding: 0 20px; text-decoration: none; font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); transition: color .15s ease, background .15s ease; }
+  .nav-links a:hover { color: var(--ink); background: var(--paper-2); }
+  .nav-cta { display: flex; align-items: center; height: 100%; padding: 0 24px; border-left: 1px solid var(--ink); background: var(--ink); color: var(--paper); text-decoration: none; font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; transition: background .15s ease; }
+  .nav-cta:hover { background: var(--red); }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 46px 0 0; }
+  .hero-meta { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; border-bottom: 1px solid var(--ink); padding-bottom: 14px; }
+  .hero-meta .mono { color: var(--muted); }
+  .hero-meta .mono b { color: var(--ink); font-weight: 700; }
+  .hero-type { padding: 46px 0 0; }
+  h1 {
+    margin: 0;
+    font-weight: 900;
+    font-size: clamp(56px, 10.6vw, 150px);
+    line-height: .86;
+    letter-spacing: -0.055em;
+    text-transform: uppercase;
+  }
+  h1 .line { display: block; }
+  h1 .red { color: var(--red); }
+  h1 .outline {
+    color: transparent;
+    -webkit-text-stroke: 2px var(--ink);
+    paint-order: stroke fill;
+  }
+  .hero-bottom { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: end; padding: 52px 0 42px; border-bottom: 1px solid var(--ink); }
+  .hero-lede { max-width: 620px; font-size: clamp(18px, 1.7vw, 23px); line-height: 1.45; letter-spacing: -0.015em; font-weight: 500; margin: 0; }
+  .hero-lede em { font-style: normal; background: linear-gradient(transparent 58%, #f7c9bf 58%); }
+  .hero-side { display: flex; flex-direction: column; gap: 22px; align-items: flex-start; }
+  .hero-side .mono { color: var(--muted); max-width: 300px; line-height: 1.7; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 0; border: 1px solid var(--ink); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    font-size: 12.5px; font-weight: 700; letter-spacing: .02em; text-transform: uppercase;
+    padding: 14px 22px; text-decoration: none; border: 0; cursor: pointer;
+    transition: background .15s ease, color .15s ease;
+  }
+  .btn + .btn { border-left: 1px solid var(--ink); }
+  .btn-dark { background: var(--ink); color: var(--paper); }
+  .btn-dark:hover { background: var(--red); }
+  .btn-light { background: transparent; color: var(--ink); }
+  .btn-light:hover { background: var(--ink); color: var(--paper); }
+  .btn svg { width: 13px; height: 13px; }
+
+  .ticker { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--ink); }
+  .ticker div { padding: 18px 20px; border-left: 1px solid var(--line); }
+  .ticker div:first-child { border-left: 0; padding-left: 0; }
+  .ticker strong { display: block; font-size: 15px; font-weight: 800; letter-spacing: -0.02em; }
+  .ticker span { display: block; margin-top: 3px; font-family: var(--mono); font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+  /* ---------- Sections ---------- */
+  .section { padding: 84px 0; border-bottom: 1px solid var(--ink); }
+  .grid-head { display: grid; grid-template-columns: 260px 1fr; gap: 48px; align-items: start; }
+  .sec-label { display: flex; align-items: baseline; gap: 12px; color: var(--muted); }
+  .sec-label b { font-family: var(--display); font-size: 13px; font-weight: 800; color: var(--red); letter-spacing: 0; }
+  .sec-label span { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
+  h2 {
+    margin: 0; font-weight: 800;
+    font-size: clamp(34px, 4.6vw, 66px); line-height: .98; letter-spacing: -0.045em;
+    text-transform: uppercase; max-width: 17ch;
+  }
+  h2 .red { color: var(--red); }
+  .body-copy { margin-top: 26px; max-width: 600px; font-size: 16px; line-height: 1.7; color: var(--muted); }
+  .body-copy p { margin: 0 0 14px; }
+  .body-copy p:last-child { margin-bottom: 0; }
+  .body-copy strong { color: var(--ink); font-weight: 600; }
+
+  /* How — table */
+  .how-table { margin-top: 56px; border-top: 1px solid var(--ink); }
+  .how-row { display: grid; grid-template-columns: 84px 1.1fr 1.4fr; gap: 28px; padding: 26px 0; border-bottom: 1px solid var(--line); align-items: start; }
+  .how-row:last-child { border-bottom: 0; }
+  .how-row .n { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; color: var(--red); padding-top: 4px; }
+  .how-row h3 { margin: 0; font-size: clamp(20px, 2vw, 27px); font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; text-transform: uppercase; }
+  .how-row p { margin: 0; font-size: 14.5px; line-height: 1.7; color: var(--muted); max-width: 480px; }
+
+  /* ---------- Statement band ---------- */
+  .band { background: var(--ink); color: var(--paper); padding: 84px 0; }
+  .band .sec-label { color: #8b877f; }
+  .band blockquote { margin: 0; font-size: clamp(36px, 5.6vw, 84px); font-weight: 900; line-height: .92; letter-spacing: -0.05em; text-transform: uppercase; max-width: 18ch; }
+  .band blockquote .red { color: var(--red); }
+  .band .band-sub { margin: 28px 0 0; max-width: 520px; font-size: 15px; line-height: 1.7; color: #a5a19a; }
+
+  /* ---------- Audience ---------- */
+  .aud { margin-top: 52px; border-top: 1px solid var(--ink); }
+  .aud-row { display: grid; grid-template-columns: 240px 1fr 1fr; gap: 36px; padding: 30px 0; border-bottom: 1px solid var(--line); align-items: start; }
+  .aud-row:last-child { border-bottom: 0; }
+  .aud-row .who { display: flex; align-items: center; gap: 10px; padding-top: 5px; }
+  .aud-row .who i { width: 8px; height: 8px; background: var(--red); flex-shrink: 0; }
+  .aud-row .who span { font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; }
+  .aud-row h3 { margin: 0; font-size: clamp(22px, 2.4vw, 32px); font-weight: 800; letter-spacing: -0.035em; line-height: 1.08; text-transform: uppercase; max-width: 13ch; }
+  .aud-row p { margin: 0; font-size: 14.5px; line-height: 1.7; color: var(--muted); max-width: 400px; }
+
+  /* ---------- CTA ---------- */
+  .cta { background: var(--red); color: #fff; padding: 78px 0; }
+  .cta .grid-head { grid-template-columns: 260px 1fr; }
+  .cta .sec-label { color: rgba(255,255,255,.65); }
+  .cta .sec-label b { color: #fff; }
+  .cta h2 { color: #fff; max-width: 15ch; }
+  .cta h2 .paper { color: var(--ink); }
+  .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; margin-top: 34px; }
+  .btn-invert { background: #fff; color: var(--red); border: 1px solid #fff; }
+  .btn-invert:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .cta-link { font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: #fff; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.6); padding-bottom: 3px; }
+  .cta-link:hover { border-color: #fff; }
+
+  /* ---------- Footer ---------- */
+  .site-footer { padding: 44px 0 0; overflow: hidden; }
+  .footer-top { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 24px; padding-bottom: 32px; }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 8px 26px; }
+  .footer-links a { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; color: var(--muted); }
+  .footer-links a:hover { color: var(--ink); }
+  .footer-note { font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); text-align: right; line-height: 1.8; }
+  .footer-word {
+    font-weight: 900; font-size: clamp(70px, 15.4vw, 224px);
+    line-height: .72; letter-spacing: -0.065em; text-transform: uppercase;
+    border-top: 1px solid var(--ink); padding-top: 22px; margin: 0;
+    color: var(--ink); white-space: nowrap; user-select: none;
+  }
+  .footer-word span { color: var(--red); }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1000px) {
+    .nav-links { display: none; }
+    .hero-bottom { grid-template-columns: 1fr; gap: 30px; align-items: start; }
+    .grid-head, .cta .grid-head { grid-template-columns: 1fr; gap: 22px; }
+    .how-row { grid-template-columns: 60px 1fr; }
+    .how-row p { grid-column: 2 / -1; }
+    .aud-row { grid-template-columns: 180px 1fr; }
+    .aud-row p { grid-column: 2 / -1; }
+  }
+  @media (max-width: 700px) {
+    .wrap { padding: 0 20px; }
+    .site-header { position: relative; }
+    .brand { padding: 16px 0; font-size: 17px; }
+    .nav-cta { padding: 0 16px; font-size: 9.5px; }
+    .hero { padding-top: 28px; }
+    .hero-meta { display: block; }
+    .hero-meta .mono + .mono { margin-top: 6px; }
+    .hero-type { padding-top: 30px; }
+    h1 { font-size: clamp(46px, 16vw, 78px); }
+    h1 .outline { -webkit-text-stroke-width: 1.4px; }
+    .hero-bottom { padding: 32px 0 34px; }
+    .ticker { grid-template-columns: 1fr 1fr; }
+    .ticker div { padding: 14px 14px; }
+    .ticker div:nth-child(odd) { border-left: 0; padding-left: 0; }
+    .ticker div:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .section, .band { padding: 58px 0; }
+    .how-row { grid-template-columns: 44px 1fr; gap: 16px; padding: 20px 0; }
+    .how-row p { grid-column: 1 / -1; }
+    .aud-row { grid-template-columns: 1fr; gap: 12px; padding: 22px 0; }
+    .aud-row p, .aud-row h3 { grid-column: auto; }
+    .cta { padding: 56px 0; }
+    .footer-note { text-align: left; }
+    .footer-word { font-size: clamp(64px, 18vw, 140px); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="#" aria-label="PrepTrail home">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M3 19h18" stroke="#111" stroke-width="2.4"/>
+          <path d="M7 19V11m5 8V6m5 13v-6" stroke="#111" stroke-width="2.4"/>
+          <circle cx="17" cy="10" r="3" fill="#e23c26"/>
+        </svg>
+      </span>
+      PrepTrail
+    </a>
+    <ul class="nav-links">
+      <li><a href="#why">Why</a></li>
+      <li><a href="#how">How</a></li>
+      <li><a href="#who">Who</a></li>
+    </ul>
+    <a class="nav-cta" href="#cta">Start a conversation</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-meta">
+        <span class="mono"><b>PrepTrail</b> / Math, diagnosed</span>
+        <span class="mono">Grades 6–8 · Texas · On-level</span>
+      </div>
+
+      <div class="hero-type">
+        <h1>
+          <span class="line">See the</span>
+          <span class="line red">thinking.</span>
+          <span class="line outline">Shape what's next.</span>
+        </h1>
+      </div>
+
+      <div class="hero-bottom">
+        <p class="hero-lede">A middle school math check-in that grades the <em>reasoning</em>, not just the answer. Every step tells a teacher exactly where a student is solid — and what to help with next.</p>
+        <div class="hero-side">
+          <div class="hero-actions">
+            <a class="btn btn-dark" href="#how">How it works
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn-light" href="#why">Why it's different</a>
+          </div>
+          <p class="mono">One problem → small steps → one clear next move. No essays. No guesswork.</p>
+        </div>
+      </div>
+
+      <div class="ticker">
+        <div><strong>One idea per step</strong><span>Small, checkable decisions</span></div>
+        <div><strong>Wrong picks talk</strong><span>Misunderstandings named</span></div>
+        <div><strong>Grades 6–8</strong><span>On-level middle school</span></div>
+        <div><strong>Made for Monday</strong><span>A next step, not a score</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why -->
+  <section class="section" id="why">
+    <div class="wrap">
+      <div class="grid-head">
+        <p class="sec-label"><b>01</b><span>Why we exist</span></p>
+        <div>
+          <h2>A right answer can hide a <span class="red">wrong idea.</span></h2>
+          <div class="body-copy">
+            <p>A student can guess, copy, or get lucky — and still look ready. Most tools stop at the score. We look at the steps in between, because that's where real understanding shows.</p>
+            <p><strong>The result:</strong> fewer surprises on test day, and more useful help on Monday morning.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How -->
+  <section class="section" id="how">
+    <div class="wrap">
+      <div class="grid-head">
+        <p class="sec-label"><b>02</b><span>How it works</span></p>
+        <div>
+          <h2>Small steps. <span class="red">Clear next move.</span></h2>
+        </div>
+      </div>
+      <div class="how-table">
+        <div class="how-row">
+          <span class="n">01 /</span>
+          <h3>One problem, small steps.</h3>
+          <p>Big problems are broken into the small decisions that solve them. Each step checks one idea at a time.</p>
+        </div>
+        <div class="how-row">
+          <span class="n">02 /</span>
+          <h3>Every wrong choice means something.</h3>
+          <p>Answer choices are built around the way students actually get confused. A wrong pick names the misunderstanding.</p>
+        </div>
+        <div class="how-row">
+          <span class="n">03 /</span>
+          <h3>Teachers get a next step.</h3>
+          <p>See the exact idea to revisit — for one student, a small group, or the whole class. No digging required.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Statement -->
+  <section class="band">
+    <div class="wrap">
+      <p class="sec-label"><b>03</b><span>The difference</span></p>
+      <blockquote>Other tools grade the answer. <span class="red">We grade the reasoning.</span></blockquote>
+      <p class="band-sub">So you know what to reteach, not just that something's off. That's the whole idea.</p>
+    </div>
+  </section>
+
+  <!-- Audience -->
+  <section class="section" id="who">
+    <div class="wrap">
+      <div class="grid-head">
+        <p class="sec-label"><b>04</b><span>Who it's for</span></p>
+        <div>
+          <h2>Built for the people in the room.</h2>
+        </div>
+      </div>
+      <div class="aud">
+        <div class="aud-row">
+          <div class="who"><i aria-hidden="true"></i><span>For teachers</span></div>
+          <h3>Plan tomorrow's warm-up in two minutes.</h3>
+          <p>See which idea is slowing the class down — and which students need a different example. No score report to decode.</p>
+        </div>
+        <div class="aud-row">
+          <div class="who"><i aria-hidden="true"></i><span>For parents</span></div>
+          <h3>Understand the struggle, without the jargon.</h3>
+          <p>Know where your child is solid and where a little practice goes a long way — in a sentence, not a spreadsheet.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" id="cta">
+    <div class="wrap">
+      <div class="grid-head">
+        <p class="sec-label"><b>05</b><span>Say hello</span></p>
+        <div>
+          <h2>Let's trace it <span class="paper">together.</span></h2>
+          <div class="cta-row">
+            <a class="btn btn-invert" href="mailto:hello@hellopreptrail.com">Book a 20-minute walkthrough
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </a>
+            <a class="cta-link" href="mailto:hello@hellopreptrail.com">hello@hellopreptrail.com</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-links">
+        <a href="#why">Why</a>
+        <a href="#how">How it works</a>
+        <a href="#who">For teachers</a>
+        <a href="#cta">Contact</a>
+        <a href="index.html">All mockups</a>
+        <a href="#">Back to top</a>
+      </div>
+      <div class="footer-note">
+        Trace it. Fix it.<br>
+        © 2026 PrepTrail
+      </div>
+    </div>
+    <p class="footer-word" aria-hidden="true">Prep<span>Trail</span></p>
+  </div>
+</footer>
+
+</body>
+</html>

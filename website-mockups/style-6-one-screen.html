@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PrepTrail — One screen, one story.</title>
+<meta name="description" content="A single-screen scroll story: one wrong answer, one clue, one class pattern, and one clear next step.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%23fff8ee'/%3E%3Cpath d='M5 20c4-9 8-10 9-6s-2 8 1 6 7-8 12-8' stroke='%230f7d6e' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='27' cy='12' r='2.4' fill='%23f06445'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  :root {
+    --cream: #fff8ee;
+    --cream-deep: #fdf0df;
+    --surface: #ffffff;
+    --ink: #24343b;
+    --muted: #61737a;
+    --line: #eadfce;
+    --line-soft: #f2e8d9;
+    --teal: #0f7d6e;
+    --teal-deep: #0a5c51;
+    --mint: #d9f0e6;
+    --mint-deep: #bfe7d8;
+    --coral: #f06445;
+    --coral-soft: #ffe6de;
+    --peach: #ffe3cd;
+    --yellow: #ffe7a3;
+    --display: "Bricolage Grotesque", "DM Sans", -apple-system, sans-serif;
+    --sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --shadow-card: 0 18px 44px rgba(72, 61, 45, .08);
+    --shadow-deep: 0 34px 80px rgba(72, 61, 45, .14);
+    --ease: cubic-bezier(.22, .7, .3, 1);
+  }
+
+  * { box-sizing: border-box; }
+  html { scrollbar-width: none; scroll-behavior: smooth; }
+  html::-webkit-scrollbar { display: none; }
+  body {
+    margin: 0; background: var(--cream); color: var(--ink);
+    font-family: var(--sans); font-size: 16px; line-height: 1.65;
+    -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    overscroll-behavior-y: none;
+  }
+  ::selection { background: var(--teal); color: #fff; }
+  a { color: inherit; }
+  svg { display: block; }
+  button { font: inherit; }
+  :focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 8px; }
+  .skip { position: fixed; left: -9999px; top: 12px; z-index: 200; background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 10px; }
+  .skip:focus { left: 12px; }
+
+  .scroll-space { height: 700vh; }
+
+  .stage {
+    position: fixed; inset: 0; z-index: 1;
+    height: 100vh; height: 100svh;
+    display: grid; grid-template-rows: auto minmax(0, 1fr) auto;
+    overflow: hidden; background: var(--cream);
+  }
+  .stage-bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+  .orb {
+    position: absolute; border-radius: 50%;
+    filter: blur(90px); opacity: .62;
+    transition: background-color .9s ease, transform 1s var(--ease), opacity .9s ease;
+  }
+  .orb-a { width: 620px; height: 620px; right: -180px; top: -240px; background: #ffe7a3; }
+  .orb-b { width: 560px; height: 560px; left: -200px; bottom: -220px; background: #d9f0e6; }
+  .orb-c { width: 480px; height: 480px; right: 18%; bottom: -280px; background: #ffe3cd; opacity: .45; }
+  .stage[data-scene="1"] .orb-a { background: #ffe7a3; transform: translate(0, 0) scale(1); }
+  .stage[data-scene="1"] .orb-b { background: #d9f0e6; transform: translate(0, 0) scale(1); }
+  .stage[data-scene="2"] .orb-a { background: #ffefc2; transform: translate(-50px, 60px) scale(1.03); }
+  .stage[data-scene="2"] .orb-b { background: #d9f0e6; transform: translate(30px, -20px) scale(1.02); }
+  .stage[data-scene="3"] .orb-a { background: #d9f0e6; transform: translate(-110px, 120px) scale(1.1); }
+  .stage[data-scene="3"] .orb-b { background: #ffe3cd; transform: translate(70px, -40px) scale(1.04); }
+  .stage[data-scene="4"] .orb-a { background: #ffe3cd; transform: translate(-70px, 40px) scale(1.05); }
+  .stage[data-scene="4"] .orb-b { background: #ffe7a3; transform: translate(80px, -30px) scale(1.03); }
+  .stage[data-scene="5"] .orb-a { background: #d9f0e6; transform: translate(-50px, 70px) scale(1.03); }
+  .stage[data-scene="5"] .orb-b { background: #eafaf3; transform: translate(40px, -30px) scale(1.02); }
+  .stage[data-scene="6"] .orb-a { background: #ffe7a3; transform: translate(-70px, 50px) scale(1.05); }
+  .stage[data-scene="6"] .orb-b { background: #f7e3b5; transform: translate(50px, -40px) scale(1.04); }
+  .stage[data-scene="7"] .orb-a { background: #ffd7c8; transform: translate(-80px, 90px) scale(1.07); }
+  .stage[data-scene="7"] .orb-b { background: #ffe6de; transform: translate(60px, -50px) scale(1.05); }
+  .stage[data-scene="8"] .orb-a { background: #ffe3cd; transform: translate(-60px, 50px) scale(1.05); }
+  .stage[data-scene="8"] .orb-b { background: #ffe7a3; transform: translate(70px, -30px) scale(1.03); }
+  .stage[data-scene="9"] .orb-a { background: #d9f0e6; transform: translate(-60px, 90px) scale(1.06); }
+  .stage[data-scene="9"] .orb-b { background: #c8ece0; transform: translate(50px, -50px) scale(1.05); }
+  .stage[data-scene="10"] .orb-a { background: #ffe7a3; transform: translate(-40px, 50px) scale(1.02); }
+  .stage[data-scene="10"] .orb-b { background: #ffe3cd; transform: translate(40px, -40px) scale(1.04); }
+  .stage[data-scene="11"] .orb-a { background: #ffd7c8; transform: translate(-80px, 100px) scale(1.08); }
+  .stage[data-scene="11"] .orb-b { background: #d9f0e6; transform: translate(60px, -40px) scale(1.06); }
+  .stage-dots {
+    position: absolute; inset: 0; opacity: .38; pointer-events: none;
+    background-image: radial-gradient(rgba(36, 52, 59, .09) 1px, transparent 1.2px);
+    background-size: 28px 28px;
+    mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000 20%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000 20%, transparent 80%);
+  }
+
+  .stage-progress { position: absolute; top: 0; left: 0; right: 0; height: 3px; z-index: 9; background: rgba(36,52,59,.08); }
+  .stage-progress i { display: block; height: 100%; width: 100%; transform: scaleX(0); transform-origin: left center; background: linear-gradient(90deg, var(--teal), #44b79d 54%, var(--coral)); transition: transform .12s linear; }
+
+  .stage-head {
+    position: relative; z-index: 6; width: 100%; max-width: 1180px;
+    margin: 0 auto; padding: 16px 32px 0;
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--display); font-size: 19px; font-weight: 700; letter-spacing: -.02em; white-space: nowrap; }
+  .brand .trail { color: var(--teal); }
+  .head-nav { display: flex; align-items: center; gap: 6px; }
+  .head-nav button {
+    border: 0; background: transparent; color: var(--muted);
+    font-size: 12.5px; font-weight: 500; padding: 8px 12px; border-radius: 999px;
+    cursor: pointer; transition: background .2s ease, color .2s ease;
+  }
+  .head-nav button:hover { background: rgba(255,255,255,.65); color: var(--ink); }
+  .head-cta {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 17px; border-radius: 999px;
+    background: var(--ink); color: #fffaf2; text-decoration: none;
+    font-size: 12.5px; font-weight: 600; white-space: nowrap;
+    transition: background .2s ease, transform .2s ease;
+  }
+  .head-cta:hover { background: var(--teal-deep); transform: translateY(-1px); }
+
+  .stage-main {
+    position: relative; z-index: 4;
+    width: 100%; max-width: 1180px; margin: 0 auto;
+    padding: 0 32px;
+    display: grid; grid-template-columns: .96fr 1.04fr; gap: 52px;
+    align-items: center; min-height: 0;
+  }
+
+  .stage-foot {
+    position: relative; z-index: 6;
+    width: 100%; max-width: 1180px; margin: 0 auto;
+    padding: 10px 32px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    font-size: 10px; letter-spacing: .13em; text-transform: uppercase; color: var(--muted);
+  }
+  .scene-label { display: flex; align-items: center; gap: 8px; min-width: 190px; }
+  .scene-label .num { color: var(--coral); font-weight: 700; }
+  .scene-label .total { opacity: .5; }
+  .scene-label strong { font-weight: 600; color: var(--ink); letter-spacing: .08em; }
+  .scene-dots { display: flex; align-items: center; gap: 7px; }
+  .scene-dots button {
+    width: 22px; height: 7px; padding: 0; border: 0; border-radius: 999px;
+    background: var(--line); cursor: pointer;
+    transition: width .3s var(--ease), background .3s ease, opacity .3s ease;
+  }
+  .scene-dots button:hover { background: var(--mint-deep); }
+  .scene-dots button.is-past { background: var(--teal); opacity: .5; }
+  .scene-dots button.is-active { width: 42px; background: var(--coral); opacity: 1; }
+  .scroll-cue { display: flex; align-items: center; justify-content: flex-end; gap: 8px; min-width: 190px; transition: opacity .35s ease; }
+  .scroll-cue svg { width: 14px; height: 14px; animation: cue 1.8s ease-in-out infinite; }
+  @keyframes cue { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
+  .stage:not([data-scene="1"]) .scroll-cue { opacity: 0; }
+
+  /* ---------- Copy scenes ---------- */
+  .copy-stack { position: relative; height: 100%; min-height: 0; }
+  .copy-scene {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; justify-content: center;
+    max-width: 490px; opacity: 0; visibility: hidden; transform: translateY(18px);
+    transition: opacity .55s var(--ease), transform .55s var(--ease), visibility .55s;
+    pointer-events: none;
+  }
+  .copy-scene.is-active { opacity: 1; visibility: visible; transform: none; pointer-events: auto; }
+  .copy-scene > * {
+    opacity: 0; transform: translateY(12px);
+    transition: opacity .52s var(--ease), transform .52s var(--ease);
+  }
+  .copy-scene.is-active > * { opacity: 1; transform: none; }
+  .copy-scene.is-active > :nth-child(1) { transition-delay: .04s; }
+  .copy-scene.is-active > :nth-child(2) { transition-delay: .1s; }
+  .copy-scene.is-active > :nth-child(3) { transition-delay: .16s; }
+  .copy-scene.is-active > :nth-child(4) { transition-delay: .22s; }
+
+  /* ---------- The difference: promised words ---------- */
+  .hl { position: relative; display: inline-block; isolation: isolate; }
+  .hl::after {
+    content: ""; position: absolute; z-index: -1;
+    left: -.05em; right: -.05em; bottom: .05em; height: .32em;
+    border-radius: .16em; background: var(--hl, var(--mint-deep));
+    transform: scaleX(0); transform-origin: left center;
+    transition: transform .8s .34s var(--ease);
+  }
+  .copy-scene.is-active .hl::after { transform: scaleX(1); }
+  .hl-teal { color: var(--teal-deep); --hl: var(--mint-deep); }
+  .hl-gold { color: #8a5a12; --hl: #ffe1a1; }
+  .hl-coral { color: #b2401f; --hl: #ffc9b8; }
+
+  .promise-line {
+    display: inline-flex; flex-wrap: wrap; align-items: center; align-self: flex-start;
+    gap: 7px; margin: 20px 0 0; padding: 8px 14px;
+    border: 1px solid var(--line); border-radius: 999px;
+    background: rgba(255,255,255,.72);
+    font-size: 10.5px; font-weight: 600; letter-spacing: .02em; color: var(--muted);
+  }
+  .promise-line span { white-space: nowrap; }
+  .promise-line i { font-style: normal; font-weight: 700; color: var(--scene-accent, var(--coral)); }
+  .promise-line b { font-weight: 700; color: var(--scene-accent-deep, var(--ink)); }
+
+  .copy-scene h1 {
+    margin: 0 0 20px; max-width: 10ch;
+    font-family: var(--display); font-weight: 800;
+    font-size: clamp(46px, 5.9vw, 88px); line-height: .94; letter-spacing: -.05em;
+  }
+  .copy-scene h1 .accent { color: var(--coral); white-space: nowrap; }
+  .copy-scene h2 {
+    margin: 0 0 18px; max-width: 14ch;
+    font-family: var(--display); font-weight: 800;
+    font-size: clamp(34px, 4.4vw, 62px); line-height: 1; letter-spacing: -.045em;
+  }
+  .copy-scene h2 .accent { color: var(--teal); }
+  .copy-scene h2 .coral { color: var(--coral); }
+  .copy-scene p { margin: 0; max-width: 440px; font-size: 15.5px; line-height: 1.72; color: var(--muted); }
+  .scene-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+    min-height: 48px; padding: 12px 21px; border-radius: 999px;
+    border: 1px solid transparent; text-decoration: none; cursor: pointer;
+    font-family: var(--sans); font-size: 13.5px; font-weight: 600;
+    transition: transform .18s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary { background: var(--teal); color: #fff; box-shadow: 0 12px 26px rgba(15,125,110,.24); }
+  .btn-primary:hover { background: var(--teal-deep); }
+  .btn-secondary { background: rgba(255,255,255,.7); color: var(--ink); border-color: var(--line); }
+  .btn-secondary:hover { background: #fff; border-color: var(--ink); }
+  .btn svg { width: 15px; height: 15px; }
+
+  .stage[data-scene="11"] .stage-main { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .stage[data-scene="11"] .copy-stack { width: 100%; max-width: 820px; }
+  .stage[data-scene="11"] .copy-scene { max-width: 780px; align-items: center; }
+  .stage[data-scene="11"] .copy-scene h2 { max-width: 15ch; }
+  .stage[data-scene="11"] .copy-scene p { max-width: 520px; }
+  .stage[data-scene="11"] .scene-actions { justify-content: center; }
+  .stage[data-scene="11"] .visual-stack { display: none; }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px; align-self: flex-start;
+    margin-bottom: 18px; padding: 6px 12px; border-radius: 999px;
+    background: rgba(255,255,255,.72); border: 1px solid rgba(36,52,59,.1);
+    font-size: 10.5px; font-weight: 700; letter-spacing: .04em; color: var(--teal-deep);
+  }
+  .hero-badge svg { width: 12px; height: 12px; }
+  .hero-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 20px; }
+  .hero-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 999px; background: rgba(255,255,255,.66); border: 1px solid rgba(36,52,59,.09); font-size: 10px; font-weight: 500; color: #506269; }
+  .hero-chip i { width: 5px; height: 5px; border-radius: 50%; background: var(--coral); flex-shrink: 0; }
+  .finale-note { margin-top: 18px !important; font-size: 10.5px !important; color: #87938f !important; }
+
+  /* ---------- Visual scenes ---------- */
+  .visual-stack { position: relative; height: 100%; min-height: 0; }
+  .visual {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; visibility: hidden; transform: translateY(18px) scale(.985);
+    transition: opacity .55s var(--ease), transform .55s var(--ease), visibility .55s;
+    pointer-events: none;
+  }
+  .visual.is-active { opacity: 1; visibility: visible; transform: none; pointer-events: auto; }
+  .visual-card {
+    position: relative; width: min(100%, 510px);
+    background: #fff; border: 1px solid var(--line); border-radius: 26px;
+    padding: 20px; box-shadow: var(--shadow-deep);
+  }
+  .v-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 13px; border-bottom: 1px dashed var(--line); }
+  .win-dots { display: flex; gap: 5px; }
+  .win-dots i { width: 7px; height: 7px; border-radius: 50%; background: #e9ddca; }
+  .win-dots i:first-child { background: #f6b7a4; }
+  .win-dots i:nth-child(2) { background: #f4d27c; }
+  .win-dots i:nth-child(3) { background: #a9dbc9; }
+  .v-label { font-size: 9px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .v-pill { display: inline-flex; align-items: center; gap: 5px; padding: 4px 8px; border-radius: 999px; background: var(--mint); color: var(--teal-deep); font-size: 8px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+  .v-pill i { width: 5px; height: 5px; border-radius: 50%; background: var(--teal); }
+
+  /* ---------- Scene 1 key art ---------- */
+  .keycard .v-top { padding-bottom: 10px; }
+  .trail-live { display: inline-flex; align-items: center; gap: 5px; font-size: 8px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--teal-deep); background: var(--mint); border-radius: 999px; padding: 4px 8px; }
+  .trail-live i { width: 5px; height: 5px; border-radius: 50%; background: var(--teal); }
+  .keycard svg.trail-art { width: 100%; height: auto; margin: 2px 0; }
+  .trail-path { animation: dashmove 11s linear infinite; }
+  @keyframes dashmove { to { stroke-dashoffset: -132; } }
+  .flag { transform-box: fill-box; transform-origin: left center; animation: flagwave 4.6s ease-in-out infinite; }
+  @keyframes flagwave { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-2.6deg); } }
+  .keycard .v-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 4px; padding-top: 11px; border-top: 1px dashed var(--line); font-size: 9.5px; font-weight: 600; color: var(--muted); }
+  .keycard .v-foot .arrow { color: var(--coral); }
+
+  /* ---------- Scene 2 question ---------- */
+  .v-question { margin-top: 13px; padding: 13px 14px; border: 1px solid var(--line-soft); border-radius: 15px; background: var(--cream); }
+  .v-eyebrow { font-size: 8.5px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: var(--coral); }
+  .v-question p { margin: 4px 0 0; font-family: var(--display); font-size: 18px; font-weight: 700; line-height: 1.3; letter-spacing: -.01em; color: var(--ink); }
+  .v-step { margin-top: 8px; padding: 8px 9px; border: 1px solid transparent; border-radius: 12px; background: rgba(255,255,255,.55); opacity: .45; transition: opacity .3s ease; }
+  .v-step.is-active { opacity: 1; background: var(--mint); border-color: var(--mint-deep); }
+  .v-step-head { display: flex; align-items: flex-start; gap: 10px; }
+  .v-dot { flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--cream-deep); color: var(--muted); font-size: 9px; font-weight: 700; }
+  .v-step.is-active .v-dot { background: var(--teal); color: #fff; }
+  .v-step strong { display: block; font-size: 11.5px; font-weight: 600; line-height: 1.35; color: var(--ink); }
+  .v-step small { display: block; margin-top: 1px; font-size: 10px; line-height: 1.4; color: var(--muted); }
+  .v-options { display: grid; gap: 5px; margin: 7px 0 1px 32px; }
+  .v-opt { display: flex; align-items: center; gap: 7px; padding: 6px 8px; border: 1.5px solid var(--line); border-radius: 8px; background: #fff; font-size: 10px; line-height: 1.3; color: var(--ink); }
+  .v-opt-num { flex-shrink: 0; width: 11px; font-size: 8px; font-weight: 700; color: var(--muted); }
+  .v-opt-text { min-width: 0; }
+  .v-opt-icon { flex-shrink: 0; margin-left: auto; width: 13px; height: 13px; border-radius: 50%; display: grid; place-items: center; font-size: 8px; font-weight: 700; }
+  .v-opt.wrong { border-color: rgba(240,100,69,.62); background: #fff7f4; color: #7c3b2b; }
+  .v-opt.wrong .v-opt-icon { background: var(--coral-soft); color: var(--coral); }
+  .v-opt.right { border-color: var(--teal); background: var(--mint); color: var(--teal-deep); font-weight: 600; }
+  .v-opt.right .v-opt-icon { background: #fff; color: var(--teal); }
+  .v-note { display: flex; align-items: center; gap: 7px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 9.5px; font-weight: 600; color: var(--teal-deep); }
+  .v-note svg { width: 12px; height: 12px; flex-shrink: 0; }
+  .v-step.is-done { opacity: 1; background: rgba(255,255,255,.72); }
+  .v-step.is-done .v-dot { background: var(--mint); color: var(--teal-deep); }
+  .v-step-check { margin-left: auto; align-self: center; width: 13px; height: 13px; color: var(--teal); flex-shrink: 0; }
+  .v-final-row { display: flex; gap: 6px; margin-top: 8px; }
+  .v-final { flex: 1; padding: 6px 7px; border: 1.5px solid; border-radius: 8px; text-align: center; font-size: 10px; font-weight: 600; }
+  .v-final.right { border-color: var(--teal); background: var(--mint); color: var(--teal-deep); }
+  .v-final.wrong { border-color: rgba(240,100,69,.62); background: #fff7f4; color: #7c3b2b; }
+  .v-final-label { display: block; margin-top: 9px; font-size: 8px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+
+  /* ---------- Scene 3 clue ---------- */
+  .clue-card .v-question { margin-top: 12px; }
+  .v-answer-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; padding: 9px 10px; border: 1.5px solid var(--line); border-radius: 11px; background: #fff; font-size: 11.5px; font-weight: 600; }
+  .v-answer-row .v-opt-icon { margin-left: auto; }
+  .v-answer-row.wrong { border-color: rgba(240,100,69,.62); background: #fff7f4; color: #7c3b2b; }
+  .v-answer-row.wrong .v-opt-icon { background: var(--coral-soft); color: var(--coral); }
+  .v-answer-row.right { border-color: var(--teal); background: var(--mint); color: var(--teal-deep); }
+  .v-answer-row.right .v-opt-icon { background: #fff; color: var(--teal); }
+  .v-answer-tag { margin-left: auto; font-size: 7.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--coral); }
+  .v-answer-row .v-answer-tag + .v-opt-icon { margin-left: 6px; }
+  .v-clue-box { margin-top: 10px; padding: 12px 13px; border-radius: 13px; background: var(--mint); }
+  .v-clue-label { display: block; font-size: 8px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--teal-deep); }
+  .v-clue-box p { margin: 3px 0 0; font-size: 11px; line-height: 1.5; color: #20574e; }
+  .v-clue-tag { display: inline-flex; margin-top: 7px; padding: 3px 7px; border-radius: 999px; background: #fff; font-size: 8.5px; font-weight: 600; color: var(--teal-deep); }
+  .v-path { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; font-size: 9.5px; color: var(--muted); }
+  .v-path b { color: var(--ink); font-weight: 700; }
+  .v-path i { color: var(--coral); font-style: normal; }
+
+  /* ---------- The difference: chapter accents ---------- */
+  .stage[data-scene="5"] { --scene-accent: var(--teal); --scene-accent-deep: var(--teal-deep); }
+  .stage[data-scene="6"] { --scene-accent: #c08a20; --scene-accent-deep: #8a5a12; }
+  .stage[data-scene="7"] { --scene-accent: var(--coral); --scene-accent-deep: #b2401f; }
+  .v-pill-gold { background: #fdf0d2; color: #8a5a12; }
+  .v-pill-gold i { background: #c08a20; }
+  .v-pill-coral { background: var(--coral-soft); color: #b2401f; }
+  .v-pill-coral i { background: var(--coral); }
+
+  /* ---------- The difference 1: breakdown ---------- */
+  .bd-question { margin-top: 12px; padding: 13px 14px; border: 1px solid var(--line-soft); border-radius: 13px; background: var(--cream); }
+  .bd-question p { margin: 4px 0 0; font-family: var(--display); font-size: 17px; font-weight: 700; line-height: 1.25; }
+  .bd-q-meta { display: inline-flex; margin-top: 6px; font-size: 8px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+  .bd-map-label { display: flex; align-items: center; gap: 6px; margin-top: 13px; font-size: 8px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .bd-map-label i { font-style: normal; color: var(--teal); }
+  .bd-trail { position: relative; display: grid; gap: 7px; margin-top: 9px; }
+  .bd-trail::before {
+    content: ""; position: absolute; left: 19px; top: 14px; bottom: 14px;
+    border-left: 2px dashed var(--mint-deep);
+    transform: scaleY(0); transform-origin: top center;
+    transition: transform .75s .14s var(--ease);
+  }
+  .visual.is-active .bd-trail::before { transform: scaleY(1); }
+  .bd-step { position: relative; display: flex; align-items: center; gap: 9px; padding: 8px 10px 8px 8px; border: 1px solid var(--line-soft); border-radius: 11px; background: #fff; }
+  .bd-node { position: relative; z-index: 1; flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--cream-deep); color: var(--muted); font-size: 9px; font-weight: 700; }
+  .bd-step:nth-child(1) .bd-node { background: var(--teal); color: #fff; }
+  .bd-step:nth-child(2) .bd-node { background: #e7b53f; color: #5d3f00; }
+  .bd-step:nth-child(3) .bd-node { background: var(--coral); color: #fff; }
+  .bd-body { min-width: 0; }
+  .bd-body strong { display: block; font-size: 10.5px; font-weight: 600; line-height: 1.25; }
+  .bd-body small { display: block; margin-top: 1px; font-size: 9px; color: var(--muted); }
+  .bd-tag { margin-left: auto; flex-shrink: 0; padding: 3px 7px; border-radius: 999px; background: var(--mint); color: var(--teal-deep); font-size: 7.5px; font-weight: 700; white-space: nowrap; }
+  .bd-step:nth-child(2) .bd-tag { background: #fdf0d2; color: #8a5a12; }
+  .bd-step:nth-child(3) .bd-tag { background: var(--coral-soft); color: #b2401f; }
+  .bd-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 8.5px; color: var(--muted); }
+  .bd-flow { display: flex; align-items: center; gap: 6px; }
+  .bd-flow b { color: var(--ink); }
+  .bd-flow i { font-style: normal; color: var(--coral); }
+  .bd-zero { padding: 2px 7px; border-radius: 999px; background: var(--mint); color: var(--teal-deep); font-weight: 700; }
+
+  /* ---------- The difference 2: tagging ---------- */
+  .tag-concept { margin-top: 12px; padding: 11px 13px; border-radius: 13px; background: var(--mint); }
+  .tag-concept-label { display: block; font-size: 8px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--teal-deep); }
+  .tag-concept strong { display: block; margin-top: 3px; font-family: var(--display); font-size: 17px; font-weight: 800; letter-spacing: -.02em; color: #17453e; }
+  .tag-concept-sub { display: block; margin-top: 2px; font-size: 9px; font-weight: 500; color: #3d7a6d; }
+  .tag-wires { height: 34px; margin: 0 10px; }
+  .tag-wires svg { width: 100%; height: 100%; overflow: visible; }
+  .tag-wires .wire { fill: none; stroke: var(--teal); stroke-width: 2; stroke-dasharray: 100; stroke-dashoffset: 100; opacity: .75; }
+  .visual.is-active .tag-wires .wire-a { animation: wireDraw .55s .2s var(--ease) forwards; }
+  .visual.is-active .tag-wires .wire-b { animation: wireDraw .55s .36s var(--ease) forwards; }
+  @keyframes wireDraw { to { stroke-dashoffset: 0; } }
+  .tag-lanes { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .tag-lane { padding: 10px 11px; border: 1px solid var(--mint-deep); border-radius: 12px; background: #fff; }
+  .tag-lane.bluebonnet { background: #fdf3df; border-color: #f0dcae; }
+  .tag-lane-kicker { display: block; font-size: 7.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .tag-lane strong { display: block; margin-top: 2px; font-size: 11px; font-weight: 700; line-height: 1.25; color: var(--ink); }
+  .tag-lane small { display: block; margin-top: 2px; font-size: 8.5px; line-height: 1.35; color: var(--muted); }
+  .tag-stamp { display: inline-flex; align-items: center; gap: 3px; margin-top: 7px; padding: 3px 7px; border-radius: 999px; background: var(--mint); color: var(--teal-deep); font-size: 7.5px; font-weight: 700; letter-spacing: .04em; opacity: 0; transform: scale(.6) rotate(-6deg); }
+  .tag-lane.bluebonnet .tag-stamp { background: #fff; color: #8a5a12; }
+  .visual.is-active .tag-stamp { animation: stampIn .42s .56s var(--ease) both; }
+  .visual.is-active .tag-lane.bluebonnet .tag-stamp { animation-delay: .74s; }
+  @keyframes stampIn { to { opacity: 1; transform: none; } }
+  .tag-foot { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 10px; padding-top: 9px; border-top: 1px dashed var(--line); font-size: 8.5px; font-weight: 600; color: var(--muted); }
+  .tag-foot i { font-style: normal; color: var(--coral); }
+
+  /* ---------- The difference 3: grouping ---------- */
+  .grp-intro { margin-top: 12px; padding: 10px 12px; border: 1px solid var(--line-soft); border-radius: 12px; background: var(--cream); }
+  .grp-intro .v-eyebrow { color: var(--coral); }
+  .grp-answer { display: block; margin-top: 3px; font-family: var(--display); font-size: 14px; font-weight: 700; line-height: 1.3; color: var(--ink); }
+  .grp-answer em { font-style: normal; color: var(--coral); }
+  .grp-rows { display: grid; gap: 7px; margin-top: 10px; }
+  .grp-row { position: relative; overflow: hidden; display: flex; align-items: center; gap: 8px; padding: 9px 10px; border: 1px solid var(--line-soft); border-radius: 11px; background: #fff; }
+  .grp-row.is-active { background: var(--mint); border-color: var(--mint-deep); }
+  .grp-row.is-active::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, transparent, rgba(255,255,255,.6), transparent); transform: translateX(-110%); }
+  .visual.is-active .grp-row.is-active::after { animation: sweep 1.15s 1s var(--ease) both; }
+  @keyframes sweep { to { transform: translateX(110%); } }
+  .grp-name { font-size: 10px; font-weight: 600; white-space: nowrap; }
+  .grp-kids { display: flex; align-items: center; gap: 3px; margin-left: auto; }
+  .grp-kids i { width: 7px; height: 7px; border-radius: 50%; background: var(--mint-deep); opacity: 0; transform: scale(.3); transition: opacity .3s ease, transform .35s var(--ease); }
+  .grp-row.is-active .grp-kids i { background: var(--teal); }
+  .grp-row:nth-child(2) .grp-kids i { background: #e2b64c; }
+  .grp-row:nth-child(3) .grp-kids i { background: #ef9d80; }
+  .visual.is-active .grp-kids i { opacity: 1; transform: scale(1); transition-delay: .36s; }
+  .visual.is-active .grp-kids i:nth-child(2) { transition-delay: .42s; }
+  .visual.is-active .grp-kids i:nth-child(3) { transition-delay: .48s; }
+  .visual.is-active .grp-kids i:nth-child(4) { transition-delay: .54s; }
+  .visual.is-active .grp-kids i:nth-child(5) { transition-delay: .60s; }
+  .visual.is-active .grp-kids i:nth-child(6) { transition-delay: .66s; }
+  .grp-count { width: 13px; text-align: right; font-size: 10px; font-weight: 700; color: var(--ink); }
+  .grp-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; padding-top: 9px; border-top: 1px dashed var(--line); font-size: 8.5px; color: var(--muted); }
+  .grp-foot b { color: var(--ink); }
+
+  .visual.is-active .bd-step,
+  .visual.is-active .grp-row { animation: rowIn .44s var(--ease) both; }
+  .visual.is-active .bd-step:nth-child(1),
+  .visual.is-active .grp-row:nth-child(1) { animation-delay: .16s; }
+  .visual.is-active .bd-step:nth-child(2),
+  .visual.is-active .grp-row:nth-child(2) { animation-delay: .24s; }
+  .visual.is-active .bd-step:nth-child(3),
+  .visual.is-active .grp-row:nth-child(3) { animation-delay: .32s; }
+  @keyframes rowIn { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
+
+  /* ---------- Scene 4 class ---------- */
+  .class-card .v-class-body { margin-top: 12px; padding: 14px 14px 13px; border-radius: 15px; background: var(--cream); border: 1px solid var(--line-soft); }
+  .v-signal-label { font-size: 8.5px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: var(--coral); }
+  .v-avatars { display: flex; align-items: center; margin-top: 12px; }
+  .v-avatar { width: 38px; height: 38px; margin-left: -8px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; border: 2.5px solid #fff; background: var(--mint); color: var(--teal-deep); font-size: 10.5px; font-weight: 700; }
+  .v-avatar:first-child { margin-left: 0; }
+  .v-avatar:nth-child(2n) { background: var(--yellow); color: #8a6a12; }
+  .v-avatar:nth-child(3n) { background: var(--peach); color: #a94128; }
+  .v-count { display: flex; align-items: baseline; gap: 6px; margin-top: 12px; font-family: var(--display); font-size: 13px; font-weight: 700; line-height: 1.2; }
+  .v-count strong { font-size: 28px; line-height: 1; color: var(--coral); letter-spacing: -.03em; }
+  .v-mis { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 5px 9px; border-radius: 999px; background: #fff; border: 1px solid var(--line-soft); font-size: 9px; font-weight: 600; color: var(--teal-deep); }
+  .v-mis i { width: 5px; height: 5px; border-radius: 50%; background: var(--coral); }
+  .v-coverage { height: 6px; margin-top: 12px; border-radius: 99px; background: #fff; overflow: hidden; }
+  .v-coverage i { display: block; height: 100%; width: 27%; border-radius: inherit; background: linear-gradient(90deg, var(--coral), #ffa48c); }
+
+  /* ---------- Scene 5 plan ---------- */
+  .plan-card .v-plan { margin-top: 12px; padding: 16px; border-radius: 15px; background: var(--teal); color: #fff; }
+  .v-plan-label { display: block; font-size: 8px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #a9f2df; }
+  .v-plan p { margin: 4px 0 4px; font-family: var(--display); font-size: 17px; font-weight: 700; line-height: 1.3; }
+  .v-plan-meta { font-size: 10px; color: #c9f3e9; }
+  .v-plan-btn { display: inline-flex; align-items: center; gap: 5px; margin-top: 12px; padding: 6px 11px; border-radius: 999px; background: var(--cream); color: var(--teal-deep); font-size: 9.5px; font-weight: 700; }
+  .v-plan-btn svg { width: 11px; height: 11px; }
+  .v-mini-list { display: grid; gap: 7px; margin-top: 10px; }
+  .v-mini-row { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 10px; background: var(--cream); border: 1px solid var(--line-soft); font-size: 9.5px; color: var(--muted); }
+  .v-mini-row b { color: var(--ink); font-size: 10px; }
+  .v-mini-row .check { margin-left: auto; width: 14px; height: 14px; border-radius: 50%; background: var(--mint); color: var(--teal); display: grid; place-items: center; font-size: 8px; }
+
+  /* ---------- Scene 6 student ---------- */
+  .student-card .v-student { display: grid; grid-template-columns: 160px 1fr; gap: 16px; align-items: center; margin-top: 12px; }
+  .v-photo { position: relative; border-radius: 16px; overflow: hidden; background: #fff; border: 5px solid #fff; box-shadow: var(--shadow-card); transform: rotate(-1.5deg); }
+  .v-photo img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .v-quote-badge { position: absolute; top: 8px; right: 8px; width: 26px; height: 26px; border-radius: 50%; background: var(--coral); color: #fff; display: grid; place-items: center; font-family: Georgia, serif; font-size: 19px; line-height: 1; padding-top: 7px; }
+  .v-student-copy .v-eyebrow { color: var(--coral); }
+  .v-student-copy h3 { margin: 5px 0 8px; font-family: var(--display); font-size: 20px; font-weight: 800; line-height: 1.05; letter-spacing: -.03em; }
+  .v-student-copy blockquote { margin: 0; font-size: 10.5px; line-height: 1.55; color: var(--muted); }
+  .v-student-meta { margin-top: 9px; font-size: 9px; color: var(--muted); }
+  .v-student-meta b { color: var(--ink); font-size: 9.5px; }
+  .v-credit { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--line); font-size: 7.5px; color: var(--muted); }
+  .v-credit a { color: var(--muted); }
+
+  /* ---------- Scene 11 close art ---------- */
+  .close-art { position: absolute; right: 4%; bottom: 9%; width: 280px; pointer-events: none; opacity: 0; transition: opacity .6s ease; z-index: 1; }
+  .stage[data-scene="11"] .close-art { opacity: .8; }
+  .close-path { stroke-dasharray: 100; stroke-dashoffset: 100; }
+  .stage[data-scene="11"] .close-path { animation: closeDraw 1.4s .2s var(--ease) forwards; }
+  @keyframes closeDraw { to { stroke-dashoffset: 0; } }
+  .close-flag { opacity: 0; }
+  .stage[data-scene="11"] .close-flag { animation: flagIn .5s 1s var(--ease) forwards; }
+  @keyframes flagIn { to { opacity: 1; } }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1080px) {
+    .stage-head { padding: 14px 26px 0; }
+    .stage-main { gap: 32px; padding: 0 26px; }
+    .stage-foot { padding: 8px 26px 16px; }
+    .copy-scene h1 { font-size: clamp(44px, 5.5vw, 72px); }
+    .copy-scene h2 { font-size: clamp(32px, 4.2vw, 52px); }
+    .visual-card { width: min(100%, 480px); }
+  }
+  @media (max-width: 980px) {
+    .head-nav { display: none; }
+    .stage-main {
+      grid-template-columns: 1fr;
+      grid-template-rows: minmax(0, 1.1fr) minmax(0, .9fr);
+      gap: 10px; align-items: center;
+      padding: 0 24px;
+    }
+    .visual-stack { order: 1; }
+    .copy-stack { order: 2; }
+    .copy-scene { max-width: 100%; }
+    .copy-scene h1 { font-size: clamp(38px, 8.4vw, 60px); max-width: 13ch; }
+    .copy-scene h2 { font-size: clamp(29px, 6.4vw, 44px); max-width: 18ch; }
+    .copy-scene p { max-width: 620px; font-size: 13.5px; line-height: 1.6; }
+    .scene-actions { margin-top: 16px; }
+    .visual-card { width: min(100%, 500px); }
+    .stage[data-scene="11"] { grid-template-rows: auto minmax(0, 1fr) auto; }
+    .stage[data-scene="11"] .stage-main { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr); }
+    .stage[data-scene="11"] .copy-stack { max-width: 100%; }
+    .stage[data-scene="11"] .copy-scene { max-width: 700px; }
+  }
+  @media (max-width: 640px) {
+    .stage-head { padding: 10px 18px 0; }
+    .brand { font-size: 17px; }
+    .brand svg { width: 32px; height: 15px; }
+    .head-cta { padding: 9px 14px; font-size: 11.5px; }
+    .stage-main { grid-template-rows: minmax(0, 1.08fr) minmax(0, .92fr); gap: 4px; padding: 0 18px; }
+    .copy-scene h1 { font-size: clamp(34px, 10.6vw, 48px); margin-bottom: 10px; }
+    .copy-scene h2 { font-size: clamp(26px, 7.8vw, 34px); margin-bottom: 9px; line-height: 1.02; }
+    .copy-scene p { font-size: 12px; line-height: 1.5; }
+    .scene-actions { margin-top: 12px; gap: 7px; }
+    .btn { min-height: 42px; padding: 9px 15px; font-size: 12px; }
+    .visual-card { padding: 13px; border-radius: 20px; }
+    .v-top { padding-bottom: 9px; }
+    .v-label { font-size: 8px; }
+    .v-question { margin-top: 9px; padding: 10px 11px; border-radius: 12px; }
+    .v-question p { font-size: 15px; }
+    .v-eyebrow { font-size: 7.5px; }
+    .v-step { margin-top: 6px; padding: 6px 7px; border-radius: 10px; }
+    .v-step-head { gap: 8px; }
+    .v-dot { width: 19px; height: 19px; font-size: 8px; }
+    .v-step strong { font-size: 10px; }
+    .v-step small { display: none; }
+    .v-options { margin-left: 27px; gap: 4px; }
+    .v-opt { padding: 5px 6px; font-size: 8.8px; gap: 5px; }
+    .v-opt-icon { width: 11px; height: 11px; font-size: 7px; }
+    .v-note { margin-top: 7px; padding-top: 7px; font-size: 8.5px; }
+    .v-clue-box { padding: 10px 11px; }
+    .v-clue-box p { font-size: 9.8px; }
+    .v-answer-row { padding: 7px 8px; font-size: 10px; }
+    .v-path { font-size: 8.5px; margin-top: 7px; }
+    .bd-question { padding: 10px 11px; }
+    .bd-question p { font-size: 15px; }
+    .bd-q-meta { font-size: 7px; margin-top: 4px; }
+    .bd-map-label { margin-top: 9px; font-size: 7px; }
+    .bd-trail { gap: 5px; margin-top: 6px; }
+    .bd-trail::before { left: 16px; }
+    .bd-step { padding: 6px 7px 6px 6px; gap: 7px; }
+    .bd-node { width: 19px; height: 19px; font-size: 8px; }
+    .bd-body strong { font-size: 9.5px; }
+    .bd-body small { font-size: 8.5px; }
+    .bd-tag { font-size: 6.5px; padding: 2px 5px; }
+    .bd-foot { margin-top: 7px; padding-top: 7px; font-size: 8px; }
+    .bd-zero { padding: 2px 5px; }
+    .tag-concept { margin-top: 9px; padding: 9px 10px; }
+    .tag-concept strong { font-size: 15px; }
+    .tag-concept-sub { font-size: 8px; }
+    .tag-wires { height: 26px; margin: 0 6px; }
+    .tag-lanes { gap: 6px; }
+    .tag-lane { padding: 8px; }
+    .tag-lane-kicker { font-size: 6.5px; }
+    .tag-lane strong { font-size: 9.5px; }
+    .tag-lane small { font-size: 7.5px; }
+    .tag-stamp { margin-top: 5px; padding: 2px 5px; font-size: 6.5px; }
+    .tag-foot { margin-top: 7px; padding-top: 7px; font-size: 7.5px; }
+    .grp-intro { margin-top: 9px; padding: 8px 9px; }
+    .grp-answer { font-size: 12px; }
+    .grp-rows { gap: 5px; margin-top: 8px; }
+    .grp-row { padding: 7px 8px; gap: 6px; }
+    .grp-name { font-size: 9px; }
+    .grp-kids { gap: 2px; }
+    .grp-kids i { width: 6px; height: 6px; }
+    .grp-count { font-size: 9px; }
+    .grp-foot { margin-top: 7px; padding-top: 7px; font-size: 8px; }
+    .promise-line { margin-top: 10px; padding: 6px 10px; gap: 5px; font-size: 9px; }
+    .v-avatars { margin-top: 9px; }
+    .v-avatar { width: 32px; height: 32px; font-size: 9px; }
+    .v-count strong { font-size: 24px; }
+    .v-count { font-size: 11.5px; }
+    .v-mis { font-size: 8px; }
+    .v-plan { padding: 12px; }
+    .v-plan p { font-size: 14px; }
+    .v-mini-list { gap: 5px; }
+    .v-mini-row { padding: 6px 8px; font-size: 8.5px; }
+    .student-card .v-student { grid-template-columns: 92px 1fr; gap: 10px; margin-top: 9px; }
+    .v-photo { border-width: 3px; border-radius: 12px; }
+    .v-quote-badge { width: 20px; height: 20px; font-size: 15px; padding-top: 5px; top: 5px; right: 5px; }
+    .v-student-copy h3 { font-size: 15px; }
+    .v-student-copy blockquote { font-size: 9px; line-height: 1.45; }
+    .v-student-meta { font-size: 8px; }
+    .v-credit { font-size: 6.5px; }
+    .stage-foot { padding: 6px 18px 12px; justify-content: center; }
+    .scene-label, .scroll-cue { display: none; }
+    .scene-dots { gap: 5px; }
+    .scene-dots button { width: 18px; height: 6px; }
+    .scene-dots button.is-active { width: 34px; }
+    .close-art { display: none; }
+  }
+  @media (max-width: 980px) and (max-height: 720px) {
+    .copy-scene p:not(.promise-line) { display: none; }
+    .copy-scene h1 { font-size: clamp(34px, 7vw, 46px); }
+    .copy-scene h2 { font-size: clamp(26px, 5.4vw, 36px); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+    .close-path { stroke-dashoffset: 0; }
+    .close-flag { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#stage-main">Skip to story</a>
+
+<main class="single" id="top">
+  <div class="stage" id="stage" data-scene="1">
+    <div class="stage-bg" aria-hidden="true">
+      <span class="orb orb-a"></span>
+      <span class="orb orb-b"></span>
+      <span class="orb orb-c"></span>
+      <span class="stage-dots"></span>
+    </div>
+    <div class="stage-progress" aria-hidden="true"><i id="stage-bar"></i></div>
+
+    <header class="stage-head">
+      <a class="brand" href="#top" aria-label="PrepTrail home">
+        <svg width="38" height="17" viewBox="0 0 44 20" fill="none" aria-hidden="true">
+          <path d="M2 15c3.5-9 8-11 10.5-6.5S10 22 14.5 14 22 4 25 9s-1 9 3.5 6 7-5 13-5" stroke="#0f7d6e" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="41.5" cy="10" r="2.5" fill="#f06445"/>
+        </svg>
+        <span>Prep<span class="trail">Trail</span></span>
+      </a>
+      <nav class="head-nav" aria-label="Story shortcuts">
+        <button type="button" data-go="0">The story</button>
+        <button type="button" data-go="4">The difference</button>
+        <button type="button" data-go="8">The plan</button>
+        <button type="button" data-go="9">Student story</button>
+      </nav>
+      <a class="head-cta" href="mailto:hello@hellopreptrail.com">Say hello</a>
+    </header>
+
+    <div class="stage-main" id="stage-main">
+      <div class="copy-stack">
+        <article class="copy-scene is-active" data-scene="1">
+          <span class="hero-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 16c3-6 6-7 7-4s-1 6 1 4 6-6 9-6"/></svg>
+            A PrepTrail scroll story
+          </span>
+          <h1>Every wrong answer has <span class="accent">a story.</span></h1>
+          <p>Scroll to follow one — from a single choice to the exact help a teacher can give tomorrow.</p>
+          <div class="scene-actions">
+            <button class="btn btn-primary" type="button" data-go="1">Follow the trail
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg>
+            </button>
+          </div>
+          <div class="hero-chips">
+            <span class="hero-chip"><i aria-hidden="true"></i>TEKS + Bluebonnet aligned</span>
+          </div>
+        </article>
+
+        <article class="copy-scene" data-scene="2">
+          <h2>Big problems are just <span class="accent">small decisions</span> in order.</h2>
+          <p>We split a question into the steps that solve it. Each step checks one idea — so a lucky guess can't hide a shaky one.</p>
+        </article>
+
+        <article class="copy-scene" data-scene="3">
+          <h2>A wrong choice is not a dead end. It's <span class="coral">a clue.</span></h2>
+          <p>Every option is a possible move. The red ones show where students actually get confused — choose one, and we know exactly where to look.</p>
+        </article>
+
+        <article class="copy-scene" data-scene="4">
+          <h2>Now the next step is <span class="accent">obvious.</span></h2>
+          <p>That red option has a name: a wrong inverse operation. The red mark becomes a real thing to reteach — not just a number to feel bad about.</p>
+        </article>
+
+        <article class="copy-scene" data-scene="5">
+          <h2>A question is really <span class="hl hl-teal">a trail</span> of ideas.</h2>
+          <p>We split every STAAR-style item into the ordered steps that solve it — one concept per step. Evidence attaches to the idea, not the final answer, so a lucky guess can't hide a shaky one.</p>
+          <p class="promise-line"><span>1 question</span><i>→</i><span>3 concepts</span><i>→</i><b>0 blind spots</b></p>
+        </article>
+
+        <article class="copy-scene" data-scene="6">
+          <h2>Every concept knows <span class="hl hl-gold">its standard</span>.</h2>
+          <p>Each concept carries its canonical TEKS code. Every topic also maps to the Bluebonnet unit you're teaching — same evidence, two views, no retagging.</p>
+          <p class="promise-line"><span>Tag once</span><i>→</i><span>TEKS + Bluebonnet</span><i>→</i><b>no retagging</b></p>
+        </article>
+
+        <article class="copy-scene" data-scene="7">
+          <h2>Every wrong choice becomes <span class="hl hl-coral">a group</span>.</h2>
+          <p>Each distractor is written from a real misconception. When students pick it, PrepTrail groups them by the idea they share — so one reteach serves six kids at once.</p>
+          <p class="promise-line"><span>One misconception</span><i>→</i><span>one group</span><i>→</i><b>one reteach</b></p>
+        </article>
+
+        <article class="copy-scene" data-scene="8">
+          <h2>One clue becomes <span class="accent">a class pattern.</span></h2>
+          <p>The same wrong-inverse pattern shows up across the room. PrepTrail groups it automatically, so a teacher sees the whole picture — not just one student.</p>
+        </article>
+
+        <article class="copy-scene" data-scene="9">
+          <h2>Tomorrow's warm-up, <span class="coral">already taking shape.</span></h2>
+          <p>Six students, one shared gap: choosing the wrong inverse. One ready-made next step. Ten minutes of reteaching instead of an evening of guesswork.</p>
+        </article>
+
+        <article class="copy-scene" data-scene="10">
+          <h2>“I stopped guessing. I started knowing what to do first.”</h2>
+          <p>Mateo R., Grade 7 · Austin, TX. The trail showed him the move he kept missing — and STAAR prep stopped feeling like a guessing game.</p>
+        </article>
+
+        <article class="copy-scene" data-scene="11">
+          <h2>Every step tells a story. <span class="accent">Now you can read it.</span></h2>
+          <p>PrepTrail helps teachers see the thinking behind the answer — before the test does.</p>
+          <div class="scene-actions">
+            <a class="btn btn-primary" href="mailto:hello@hellopreptrail.com">Bring PrepTrail to your class</a>
+            <button class="btn btn-secondary" type="button" data-go="0">Start the story again</button>
+          </div>
+          <p class="finale-note">Grades 6–8 · Texas math · Multiple choice only</p>
+        </article>
+      </div>
+
+      <div class="visual-stack">
+        <div class="visual is-active" data-scene="1">
+          <div class="visual-card keycard">
+            <div class="v-top">
+              <span class="v-label">One story, three stops</span>
+              <span class="trail-live"><i aria-hidden="true"></i>Scroll story</span>
+            </div>
+            <svg class="trail-art" viewBox="0 0 520 430" fill="none" role="img" aria-label="Illustration of a winding learning path">
+              <circle cx="388" cy="86" r="58" fill="#FFE7A3" opacity=".85"/>
+              <circle cx="388" cy="86" r="34" fill="#FFD97A" opacity=".6"/>
+              <path class="trail-path" d="M82 330c34-6 52-46 40-78-10-27-40-38-38-68 2-33 34-48 66-40 35 9 46 47 78 60 30 12 63-4 76-31 6-18 6-40 16-54 8-12 22-16 34-16 6 0 12 2 16 5" stroke="#0F7D6E" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="2 11" opacity=".7"/>
+              <g transform="translate(78 300)">
+                <ellipse cx="26" cy="46" rx="34" ry="8" fill="#E6D6BC" opacity=".55"/>
+                <rect x="0" y="8" width="52" height="38" rx="14" fill="#FFFFFF" stroke="#EADFCE" stroke-width="1.5"/>
+                <circle cx="26" cy="27" r="10" fill="#D9F0E6"/>
+                <path d="m21 27 4 4 7-8" stroke="#0F7D6E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <g transform="translate(196 190)">
+                <ellipse cx="28" cy="50" rx="36" ry="8" fill="#E6D6BC" opacity=".55"/>
+                <rect x="0" y="10" width="56" height="40" rx="15" fill="#FFFFFF" stroke="#EADFCE" stroke-width="1.5"/>
+                <text x="28" y="36" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="16" font-weight="700" fill="#F06445">2</text>
+              </g>
+              <g transform="translate(330 96)">
+                <ellipse cx="28" cy="54" rx="38" ry="9" fill="#E6D6BC" opacity=".5"/>
+                <rect x="0" y="12" width="58" height="42" rx="16" fill="#FFFFFF" stroke="#EADFCE" stroke-width="1.5"/>
+                <path d="m22 33 5 5 10-11" stroke="#0F7D6E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <g transform="translate(360.5 55)">
+                <g class="flag">
+                  <path d="M10 58V4" stroke="#24343B" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M12 5h33l-7 10 7 10H12z" fill="#F06445"/>
+                </g>
+              </g>
+              <path d="M120 288c18-38 46-52 76-43 26 8 36 32 48 52" stroke="#F06445" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="1 9" opacity=".5"/>
+              <circle cx="128" cy="120" r="7" fill="#D9F0E6" stroke="#0F7D6E" stroke-width="1.6"/>
+              <circle cx="316" cy="292" r="5" fill="#FFE7A3" stroke="#E2B94A" stroke-width="1.4"/>
+              <circle cx="450" cy="250" r="4" fill="#F06445" opacity=".55"/>
+            </svg>
+            <div class="v-foot">
+              <span>One wrong answer</span>
+              <span class="arrow" aria-hidden="true">→</span>
+              <span>A clear next move</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="visual" data-scene="2">
+          <div class="visual-card qcard">
+            <div class="v-top">
+              <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="v-label">Student view · Step 1 of 3</span>
+            </div>
+            <div class="v-question">
+              <span class="v-eyebrow">One question</span>
+              <p>Solve for x: 5 − 2x = 11</p>
+            </div>
+            <div class="v-step is-active">
+              <div class="v-step-head">
+                <span class="v-dot">1</span>
+                <div><strong>What should you do first?</strong><small>Undo the +5.</small></div>
+              </div>
+              <div class="v-options">
+                <span class="v-opt wrong"><span class="v-opt-num">1</span><span class="v-opt-text">Add 5 to both sides</span><span class="v-opt-icon" aria-hidden="true">×</span></span>
+                <span class="v-opt wrong"><span class="v-opt-num">2</span><span class="v-opt-text">Subtract 2 from both sides</span><span class="v-opt-icon" aria-hidden="true">×</span></span>
+                <span class="v-opt right"><span class="v-opt-num">3</span><span class="v-opt-text">Subtract 5 from both sides</span><span class="v-opt-icon" aria-hidden="true">✓</span></span>
+              </div>
+            </div>
+            <div class="v-step">
+              <div class="v-step-head"><span class="v-dot">2</span><div><strong>What comes next?</strong><small>Undo the ×(−2).</small></div></div>
+            </div>
+            <div class="v-step">
+              <div class="v-step-head"><span class="v-dot">3</span><div><strong>Select the right choice</strong><small>Which value makes the equation true?</small></div></div>
+            </div>
+            <div class="v-note">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+              Every red option has a name.
+            </div>
+          </div>
+        </div>
+
+        <div class="visual" data-scene="3">
+          <div class="visual-card qcard">
+            <div class="v-top">
+              <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="v-label">Student view · Step 2 of 3</span>
+            </div>
+            <div class="v-question">
+              <span class="v-eyebrow">One question</span>
+              <p>Solve for x: 5 − 2x = 11</p>
+            </div>
+            <div class="v-step is-done">
+              <div class="v-step-head">
+                <span class="v-dot">1</span>
+                <div><strong>Subtract 5 from both sides</strong><small>−2x = 6</small></div>
+                <svg class="v-step-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+              </div>
+            </div>
+            <div class="v-step is-active">
+              <div class="v-step-head">
+                <span class="v-dot">2</span>
+                <div><strong>What comes next?</strong><small>Undo the ×(−2).</small></div>
+              </div>
+              <div class="v-options">
+                <span class="v-opt wrong"><span class="v-opt-num">1</span><span class="v-opt-text">Divide by 2</span><span class="v-opt-icon" aria-hidden="true">×</span></span>
+                <span class="v-opt right"><span class="v-opt-num">2</span><span class="v-opt-text">Divide by −2</span><span class="v-opt-icon" aria-hidden="true">✓</span></span>
+                <span class="v-opt wrong"><span class="v-opt-num">3</span><span class="v-opt-text">Subtract 11 from both sides</span><span class="v-opt-icon" aria-hidden="true">×</span></span>
+              </div>
+            </div>
+            <div class="v-step">
+              <div class="v-step-head"><span class="v-dot">3</span><div><strong>Select the right choice</strong><small>Which value makes the equation true?</small></div></div>
+            </div>
+            <div class="v-note">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+              Every red option has a name.
+            </div>
+          </div>
+        </div>
+
+        <div class="visual" data-scene="4">
+          <div class="visual-card clue-card">
+            <div class="v-top">
+              <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="v-label">What we noticed</span>
+            </div>
+            <div class="v-question">
+              <span class="v-eyebrow">The choice</span>
+              <p>5 − 2x = 11</p>
+            </div>
+            <span class="v-final-label">Step 3 · Select the right choice</span>
+            <div class="v-final-row">
+              <span class="v-final right">x = −3</span>
+              <span class="v-final wrong">x = 3</span>
+              <span class="v-final wrong">x = 8</span>
+            </div>
+            <div class="v-answer-row wrong">
+              <span>Add 5 to both sides</span>
+              <span class="v-answer-tag">Diagnosed</span>
+              <span class="v-opt-icon" aria-hidden="true">×</span>
+            </div>
+            <div class="v-answer-row right">
+              <span>Subtract 5 from both sides</span>
+              <span class="v-opt-icon" aria-hidden="true">✓</span>
+            </div>
+            <div class="v-clue-box">
+              <span class="v-clue-label">The clue</span>
+              <p>Adds 5 to undo a +5. Inverse operations cancel — subtract 5 from both sides.</p>
+              <span class="v-clue-tag">Wrong inverse operation</span>
+            </div>
+            <div class="v-path">Correct path: <b>−2x = 6</b> <i>→</i> <b>x = −3</b></div>
+          </div>
+        </div>
+
+        <div class="visual" data-scene="5">
+          <div class="visual-card breakdown-card">
+            <div class="v-top">
+              <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="v-label">Concept breakdown</span>
+              <span class="v-pill"><i aria-hidden="true"></i>1 · Breakdown</span>
+            </div>
+            <div class="bd-question">
+              <span class="v-eyebrow">One STAAR-style question</span>
+              <p>5 − 2x = 11</p>
+              <span class="bd-q-meta">1 item · 3 reasoning steps</span>
+            </div>
+            <div class="bd-map-label">Question <i aria-hidden="true">→</i> steps <i aria-hidden="true">→</i> concepts</div>
+            <div class="bd-trail">
+              <div class="bd-step">
+                <span class="bd-node">1</span>
+                <div class="bd-body"><strong>Undo the +5</strong><small>−2x = 6</small></div>
+                <span class="bd-tag">Inverse operations</span>
+              </div>
+              <div class="bd-step">
+                <span class="bd-node">2</span>
+                <div class="bd-body"><strong>Undo the ×(−2)</strong><small>x = −3</small></div>
+                <span class="bd-tag">Isolating the variable</span>
+              </div>
+              <div class="bd-step">
+                <span class="bd-node">3</span>
+                <div class="bd-body"><strong>Check the solution</strong><small>5 − 2(−3) = 11</small></div>
+                <span class="bd-tag">Solution checking</span>
+              </div>
+            </div>
+            <div class="bd-foot"><span class="bd-flow"><b>1</b> question <i aria-hidden="true">→</i> <b>3</b> concepts</span><span class="bd-zero">0 guesses</span></div>
+          </div>
+        </div>
+
+        <div class="visual" data-scene="6">
+          <div class="visual-card tag-card">
+            <div class="v-top">
+              <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="v-label">Curriculum tagging</span>
+              <span class="v-pill v-pill-gold"><i aria-hidden="true"></i>2 · Tagging</span>
+            </div>
+            <div class="tag-concept">
+              <span class="tag-concept-label">Concept · step 1 of 3</span>
+              <strong>Inverse operations</strong>
+              <span class="tag-concept-sub">5 − 2x = 11 · undo the +5</span>
+            </div>
+            <div class="tag-wires" aria-hidden="true">
+              <svg viewBox="0 0 420 34" fill="none">
+                <path class="wire wire-a" pathLength="100" d="M210 0C210 16 112 14 112 34"/>
+                <path class="wire wire-b" pathLength="100" d="M210 0C210 16 308 14 308 34"/>
+              </svg>
+            </div>
+            <div class="tag-lanes">
+              <div class="tag-lane teks">
+                <span class="tag-lane-kicker">Texas standard</span>
+                <strong>TEKS 7.11(A)</strong>
+                <small>Linear equations &amp; inequalities</small>
+                <span class="tag-stamp">✓ canonical</span>
+              </div>
+              <div class="tag-lane bluebonnet">
+                <span class="tag-lane-kicker">Curriculum lens</span>
+                <strong>Bluebonnet · Unit 4</strong>
+                <small>Same concept, your unit order</small>
+                <span class="tag-stamp">✓ mapped</span>
+              </div>
+            </div>
+            <div class="tag-foot">One concept <i aria-hidden="true">→</i> every view stays aligned</div>
+          </div>
+        </div>
+
+        <div class="visual" data-scene="7">
+          <div class="visual-card grouping-card">
+            <div class="v-top">
+              <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="v-label">Grouped by misconception</span>
+              <span class="v-pill v-pill-coral"><i aria-hidden="true"></i>3 · Grouping</span>
+            </div>
+            <div class="grp-intro">
+              <span class="v-eyebrow">Wrong choice → named misconception</span>
+              <span class="grp-answer">“<em>Add 5</em> to both sides”</span>
+            </div>
+            <div class="grp-rows">
+              <div class="grp-row is-active">
+                <span class="grp-name">Wrong inverse operation</span>
+                <span class="grp-kids" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                <span class="grp-count">6</span>
+              </div>
+              <div class="grp-row">
+                <span class="grp-name">Sign slip</span>
+                <span class="grp-kids" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                <span class="grp-count">4</span>
+              </div>
+              <div class="grp-row">
+                <span class="grp-name">One-sided operation</span>
+                <span class="grp-kids" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="grp-count">3</span>
+              </div>
+            </div>
+            <div class="grp-foot"><span><b>6</b> students · <b>1</b> reteach</span><span>10 min</span></div>
+          </div>
+        </div>
+
+        <div class="visual" data-scene="8">
+          <div class="visual-card class-card">
+            <div class="v-top">
+              <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="v-label">Teacher view</span>
+            </div>
+            <div class="v-class-body">
+              <span class="v-signal-label">Class signal</span>
+              <div class="v-avatars" aria-hidden="true">
+                <span class="v-avatar">A</span>
+                <span class="v-avatar">J</span>
+                <span class="v-avatar">M</span>
+                <span class="v-avatar">S</span>
+                <span class="v-avatar">D</span>
+                <span class="v-avatar">K</span>
+              </div>
+              <div class="v-count"><strong>6</strong> <span>students share this gap</span></div>
+              <span class="v-mis"><i aria-hidden="true"></i>Wrong inverse operation</span>
+              <div class="v-coverage" aria-hidden="true"><i></i></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="visual" data-scene="9">
+          <div class="visual-card plan-card">
+            <div class="v-top">
+              <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="v-label">Teacher view</span>
+            </div>
+            <div class="v-plan">
+              <span class="v-plan-label">Next step</span>
+              <p>Practice inverse operations: undo, don't repeat.</p>
+              <span class="v-plan-meta">6 students · 10 minutes</span>
+              <span class="v-plan-btn">Plan warm-up
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+              </span>
+            </div>
+            <div class="v-mini-list">
+              <div class="v-mini-row"><b>Warm-up</b> Three quick inverse-operation checks <span class="check">✓</span></div>
+              <div class="v-mini-row"><b>Group</b> Six students, same gap <span class="check">✓</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="visual" data-scene="10">
+          <div class="visual-card student-card">
+            <div class="v-top">
+              <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="v-label">Student story · Grade 7</span>
+            </div>
+            <div class="v-student">
+              <div class="v-photo">
+                <img src="assets/student-mateo.jpg" alt="Portrait of a smiling teenage boy (sample photo)">
+                <span class="v-quote-badge" aria-hidden="true">“</span>
+              </div>
+              <div class="v-student-copy">
+                <span class="v-eyebrow">Mateo R. · Austin, TX</span>
+                <h3>“I stopped guessing. I started knowing what to do first.”</h3>
+                <blockquote>Before PrepTrail, I’d pick an answer and move on. It made me slow down and take the next small step. Then it showed me why I kept missing equation questions — I was using the wrong inverse to undo the +5. Once I saw that, STAAR prep felt less like guessing and more like knowing what to do next.</blockquote>
+                <div class="v-student-meta"><b>Preparing for STAAR</b> · Grade 7</div>
+              </div>
+            </div>
+            <div class="v-credit">Sample story · Photo: <a href="https://commons.wikimedia.org/wiki/File:Happy_Young_Smiling_Teenage_Boy.jpg" target="_blank" rel="noopener">ProperAndPolite</a>, CC BY-SA 4.0 (cropped)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="stage-foot">
+      <div class="scene-label">
+        <span class="num" id="scene-num">01</span>
+        <span class="total">/ 11</span>
+        <strong id="scene-name">The story</strong>
+      </div>
+      <nav class="scene-dots" aria-label="Jump to chapter">
+        <button type="button" class="is-active" data-go="0" aria-label="Chapter 1: The story"></button>
+        <button type="button" data-go="1" aria-label="Chapter 2: One question"></button>
+        <button type="button" data-go="2" aria-label="Chapter 3: The choice"></button>
+        <button type="button" data-go="3" aria-label="Chapter 4: The clue"></button>
+        <button type="button" data-go="4" aria-label="Chapter 5: Breakdown"></button>
+        <button type="button" data-go="5" aria-label="Chapter 6: Tagging"></button>
+        <button type="button" data-go="6" aria-label="Chapter 7: Grouping"></button>
+        <button type="button" data-go="7" aria-label="Chapter 8: The pattern"></button>
+        <button type="button" data-go="8" aria-label="Chapter 9: The plan"></button>
+        <button type="button" data-go="9" aria-label="Chapter 10: The student"></button>
+        <button type="button" data-go="10" aria-label="Chapter 11: The close"></button>
+      </nav>
+      <div class="scroll-cue">
+        <span>Scroll to follow</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg>
+      </div>
+    </footer>
+
+    <svg class="close-art" viewBox="0 0 300 270" fill="none" aria-hidden="true">
+      <path class="close-path" pathLength="100" d="M 12 250 C 70 214, 118 238, 154 200 C 188 164, 156 126, 206 100 C 240 82, 252 64, 262 44" stroke="#0f7d6e" stroke-width="2.2" stroke-linecap="round" opacity=".55"/>
+      <g class="close-flag">
+        <path d="M262 86V30" stroke="#24343B" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M264 32h24l-5 8 5 8h-24z" fill="#f06445"/>
+      </g>
+      <circle cx="12" cy="250" r="4.5" fill="#f06445"/>
+    </svg>
+  </div>
+
+  <div class="scroll-space" aria-hidden="true"></div>
+</main>
+
+<script>
+  (function () {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var stage = document.getElementById('stage');
+    var bar = document.getElementById('stage-bar');
+    var copies = Array.prototype.slice.call(document.querySelectorAll('.copy-scene'));
+    var visuals = Array.prototype.slice.call(document.querySelectorAll('.visual'));
+    var dots = Array.prototype.slice.call(document.querySelectorAll('.scene-dots button'));
+    var sceneNum = document.getElementById('scene-num');
+    var sceneName = document.getElementById('scene-name');
+    var names = ['The story', 'One question', 'The choice', 'The clue', 'Breakdown', 'Tagging', 'Grouping', 'The pattern', 'The plan', 'The student', 'The close'];
+    var total = names.length;
+    var starts = [0, 0.004, 0.103, 0.201, 0.300, 0.399, 0.498, 0.596, 0.695, 0.794, 0.892];
+    var current = 0;
+
+    function sceneFor(p) {
+      for (var i = starts.length - 1; i >= 0; i--) {
+        if (p >= starts[i]) return i + 1;
+      }
+      return 1;
+    }
+
+    function setScene(n) {
+      n = Math.max(1, Math.min(total, n));
+      current = n;
+      stage.dataset.scene = String(n);
+      sceneNum.textContent = String(n).padStart(2, '0');
+      sceneName.textContent = names[n - 1];
+
+      copies.forEach(function (el) {
+        var active = Number(el.getAttribute('data-scene')) === n;
+        el.classList.toggle('is-active', active);
+        el.setAttribute('aria-hidden', active ? 'false' : 'true');
+        if (active) el.removeAttribute('inert'); else el.setAttribute('inert', '');
+      });
+
+      visuals.forEach(function (el) {
+        var active = Number(el.getAttribute('data-scene')) === n;
+        el.classList.toggle('is-active', active);
+        el.setAttribute('aria-hidden', active ? 'false' : 'true');
+        if (active) el.removeAttribute('inert'); else el.setAttribute('inert', '');
+      });
+
+      dots.forEach(function (dot, i) {
+        dot.classList.toggle('is-active', i === n - 1);
+        dot.classList.toggle('is-past', i < n - 1);
+        dot.setAttribute('aria-current', i === n - 1 ? 'step' : 'false');
+      });
+    }
+
+    function update() {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      bar.style.transform = 'scaleX(' + p + ')';
+      var n = sceneFor(p);
+      if (n !== current) setScene(n);
+    }
+
+    var ticking = false;
+    window.addEventListener('scroll', function () {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(function () { update(); ticking = false; });
+      }
+    }, { passive: true });
+    window.addEventListener('resize', update);
+
+    function goTo(index) {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var y = index === 0 ? 0 : starts[index] * max + 8;
+      window.scrollTo({ top: Math.min(max, y), behavior: reduce ? 'auto' : 'smooth' });
+    }
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-go]'), function (el) {
+      el.addEventListener('click', function (event) {
+        event.preventDefault();
+        goTo(parseInt(el.getAttribute('data-go'), 10));
+      });
+    });
+
+    setScene(1);
+    update();
+  })();
+</script>
+</body>
+</html>
