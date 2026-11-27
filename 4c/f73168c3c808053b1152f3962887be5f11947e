@@ -1,0 +1,141 @@
+website-todo.md
+  s_51c635c7cf5cf3::t_ca3ea9c4a99c59 2-3,10-29,31-33,36-37,41-45,47-54
+  s_51c635c7cf5cf3::t_06facbdfdb3cc8 39-40
+  s_51c635c7cf5cf3::t_6026bcf2b51e1f 4-5
+  s_51c635c7cf5cf3::t_5f232afc2ed9e0 9
+  s_51c635c7cf5cf3::t_3deef596375d6c 6
+  s_0447a918f692cd::t_3cef89811427b6 1,30,38,46
+  s_51c635c7cf5cf3::t_df29686c76a75a 7
+  s_51c635c7cf5cf3::t_7d6ca44b27fc9f 8
+  s_51c635c7cf5cf3::t_dc9a7357e2e773 34-35
+README.md
+  s_cf7da6e9520bd3::t_dd5d48d98ab020 2-11,13-15
+  s_0447a918f692cd::t_3cef89811427b6 1,12,16
+index.html
+  s_e19250d9a6dd64::t_0faf4acaf6f304 6-72,74-650
+  s_982fe75550054d::t_4d87d12831ced9 73
+  s_2b3239ee594c3a::t_ee791dfbb40e4f 1-5,651-652
+section6-preview.html
+  s_0447a918f692cd::t_3cef89811427b6 38,42,52-53
+  s_51c635c7cf5cf3::t_b8af6aeeac6076 1-37,39-41,43-51,54-58
+styles.css
+  s_0447a918f692cd::t_3cef89811427b6 1
+  s_cf7da6e9520bd3::t_e77e1dabfa21f5 317-323
+  s_cf7da6e9520bd3::t_39c1cf6e356402 294-300,303-316,324-413
+  s_cf7da6e9520bd3::t_536924a7fe94d7 2-291,414-644,646,649
+  s_cf7da6e9520bd3::t_9c73396f0cae32 301-302
+  s_cf7da6e9520bd3::t_6518612758d285 292-293
+  s_cf7da6e9520bd3::t_32e0589ddb4a25 645
+  s_cf7da6e9520bd3::t_2a2c7234a20443 647-648
+section5-preview.html
+  s_0447a918f692cd::t_3cef89811427b6 47
+  s_51c635c7cf5cf3::t_c031fe301ac3f7 1-46,48-58
+.gitignore
+  s_cf7da6e9520bd3::t_e070c79de8a2b8 1-18
+  s_2b3239ee594c3a::t_904f3d25236e92 19-21
+section4-preview.html
+  s_51c635c7cf5cf3::t_83c56affe38a6b 1-90
+section3-preview.html
+  s_51c635c7cf5cf3::t_e212574d5b7960 1-81
+reworked_index.html
+  s_51c635c7cf5cf3::t_73ba277a7b97c5 233
+  s_0447a918f692cd::t_3cef89811427b6 153,170,183,225,239,242,247,251-252
+  s_51c635c7cf5cf3::t_e34ca5727e5b2b 1-10,12-13,21,42,57-58,62,71,75,77,79,83,149-152,155,164-166,168,171-180,182,184-207,209-221,223,226,230-232,234-238,240-241,243-246,248,250,253,256-257
+  s_51c635c7cf5cf3::t_cb99f124f78ae2 167
+  s_51c635c7cf5cf3::t_0e412ae5cf8503 181
+  s_51c635c7cf5cf3::t_5dad4ff4aa4139 11,14-20,22-41,43-56,59-61,63-70,72-74,76,78,80-82,84-148,154,156-163,208,249,254-255,258
+  s_51c635c7cf5cf3::t_bcc6a4e05be168 222,224,227-229
+  s_51c635c7cf5cf3::t_395c6df2f25512 169
+chosenbyte-style-preview.html
+  s_358c1a2a712849::t_347af37c7776d5 1-40,47-79,81-90,92-95,97-187
+  s_9d7a4f98ac0c7c::t_ed1870fe09e51e 96
+  s_e19250d9a6dd64::t_25bb4484fa2645 41-43,80,91
+  s_e19250d9a6dd64::t_90c313607b0c4d 45
+  s_9d7a4f98ac0c7c::t_1d8d044a4a4158 44,46
+index.backup.20260912-162026.html
+  s_2b3239ee594c3a::t_5612c361fb5186 1-653
+index.backup.20260914-164958.html
+  s_2b3239ee594c3a::t_dd010d39d0c96d 1-772
+website-mockups/style-6-step-stack-motion.html
+  s_191e68786d1578::t_0e29babcd4820a 1-457
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4cf73168c3c808053b1152f3962887be5f11947e",
+  "prompts": {},
+  "sessions": {
+    "s_0447a918f692cd": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_efe7a735dffe5jZceKxidNxmMT",
+        "model": "fledge-alpha-free"
+      },
+      "human_author": "vaibhav-sharma-21 <vsharma2@g2.com>"
+    },
+    "s_191e68786d1578": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_e3ba0428fffevwuvmi9J73n0xM",
+        "model": "accounts/fireworks/models/deepseek-v4p1-flash-1017"
+      },
+      "human_author": "vaibhav-sharma-21 <vsharma2@g2.com>"
+    },
+    "s_2b3239ee594c3a": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dfd9600c2ffecKwvoV4INwjyWw",
+        "model": "accounts/fireworks/models/deepseek-v4p1-flash-1017"
+      },
+      "human_author": "vaibhav-sharma-21 <vsharma2@g2.com>"
+    },
+    "s_358c1a2a712849": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_ee9088bcaffe40oTHHcmn1LrEI",
+        "model": "fledge-alpha-free"
+      },
+      "human_author": "vaibhav-sharma-21 <vsharma2@g2.com>"
+    },
+    "s_51c635c7cf5cf3": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_f6163967dffeiIdGKLTPa0aTuA",
+        "model": "muse-spark-1.3-contributor-free"
+      },
+      "human_author": "vaibhav-sharma-21 <vsharma2@g2.com>"
+    },
+    "s_982fe75550054d": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_eb21a3a41ffeW78n6qh7FPr1D4",
+        "model": "deepseek-v4.1-flash-free"
+      },
+      "human_author": "vaibhav-sharma-21 <vsharma2@g2.com>"
+    },
+    "s_9d7a4f98ac0c7c": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_eb4b55845ffezE1I1aRYbSOfo7",
+        "model": "big-pickle"
+      },
+      "human_author": "vaibhav-sharma-21 <vsharma2@g2.com>"
+    },
+    "s_cf7da6e9520bd3": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_f6db62ea3ffe6xaRM67Qc9R9OM",
+        "model": "muse-spark-1.2-contributor-free"
+      },
+      "human_author": "vaibhav-sharma-21 <vsharma2@g2.com>"
+    },
+    "s_e19250d9a6dd64": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_ef2b493b7ffeKRRWSRscapeq7Z",
+        "model": "fledge-alpha-free"
+      },
+      "human_author": "vaibhav-sharma-21 <vsharma2@g2.com>"
+    }
+  }
+}
